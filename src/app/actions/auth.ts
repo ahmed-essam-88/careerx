@@ -30,7 +30,7 @@ export async function registerAction(formData: FormData): Promise<void> {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) fail('/register', 'That email already has an account. Sign in instead.');
 
-  const role = ownerEmails().includes(email) ? 'ADMIN' : 'USER';
+  const role = 'USER';
   const user = await prisma.user.create({
     data: {
       name,
