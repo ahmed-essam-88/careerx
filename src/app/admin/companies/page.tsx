@@ -1,0 +1,54 @@
+import { prisma } from '@/lib/db';
+import { setCompanyVerificationAction } from '@/app/actions/admin';
+import { formatDate } from '@/lib/utils';
+import { Alert, Badge, Card } from '@/components/ui';
+
+export const metadata = { title: 'Companies' };
+
+export default async function AdminCompaniesPage({ searchParams }: { searchParams: Promise<{ message?: string; error?: string }> }) {
+  const params = await searchParams;
+  const companies = await prisma.company.findMany({ orderBy: [{ verificationStatus: 'asc' }, { createdAt: 'desc' }], include: { _count: { select: { jobs: true } }, members: { include: { user: true } } } });
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Companies</h1>
+        <p className="mt-1 text-sm text-slate-600">Verify real employers. Sample companies are seed data.</p>
+      </div>
+      {params.message ? <Alert tone="success">{params.message}</Alert> : null}
+      {params.error ? <Alert tone="error">{params.error}</Alert> : null}
+      <Card className="overflow-hidden">
+        <div className="table-wrap border-0">
+          <table className="table">
+            <thead><tr><th>Company</th><th>Owner</th><th>Jobs</th><th>Status</th><th>Created</th><th>Decision</th></tr></thead>
+            <tbody>
+              {companies.map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <p className="font-medium text-slate-900">{c.name} {c.isSample ? <span className="badge-amber ml-1">sample</span> : null}</p>
+                    <p className="text-xs text-slate-500">{c.industry ?? '—'} · {c.location ?? '—'}</p>
+                  </td>
+                  <td className="text-xs text-slate-600">{c.members[0]?.user.email ?? '—'}</td>
+                  <td>{c._count.jobs}</td>
+                  <td><Badge tone={c.verificationStatus === 'VERIFIED' ? 'mint' : c.verificationStatus === 'REJECTED' ? 'rose' : 'amber'}>{c.verificationStatus.toLowerCase()}</Badge></td>
+                  <td className="text-slate-500">{formatDate(c.createdAt)}</td>
+                  <td>
+                    <div className="flex gap-1">
+                      {['VERIFIED', 'REJECTED', 'PENDING'].map((status) => (
+                        <form key={status} action={setCompanyVerificationAction}>
+                          <input type="hidden" name="companyId" value={c.id} />
+                          <input type="hidden" name="status" value={status} />
+                          <button className="btn-ghost btn-sm">{status.toLowerCase()}</button>
+                        </form>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
+  );
+}

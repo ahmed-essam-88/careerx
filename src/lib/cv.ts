@@ -46,27 +46,41 @@ export const emptyCv = (name = ''): CvData => ({
   interests: [],
 });
 
+const str = (v: unknown, max = 400) => (typeof v === 'string' ? v.slice(0, max) : v == null ? '' : String(v).slice(0, max));
+const strList = (v: unknown, max: number, maxLen = 300) =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => str(x, maxLen)).slice(0, max) : [];
+const objList = <T,>(v: unknown, max: number, map: (item: Record<string, unknown>) => T): T[] =>
+  Array.isArray(v) ? v.filter((x) => x && typeof x === 'object').slice(0, max).map((x) => map(x as Record<string, unknown>)) : [];
+
+/** Coerces untrusted input (AI output, form JSON) into a CvData with only strings and arrays. */
 export function normaliseCv(raw: unknown): CvData {
-  const base = emptyCv();
-  if (!raw || typeof raw !== 'object') return base;
-  const v = raw as Partial<CvData>;
+  if (!raw || typeof raw !== 'object') return emptyCv();
+  const v = raw as Record<string, unknown>;
   return {
-    fullName: String(v.fullName ?? ''),
-    headline: String(v.headline ?? ''),
-    email: String(v.email ?? ''),
-    phone: String(v.phone ?? ''),
-    location: String(v.location ?? ''),
-    links: Array.isArray(v.links) ? v.links.map(String).filter(Boolean).slice(0, 6) : [],
-    summary: String(v.summary ?? ''),
-    education: Array.isArray(v.education) ? (v.education as CvEducation[]).slice(0, 8) : [],
-    experience: Array.isArray(v.experience)
-      ? (v.experience as CvExperience[]).map((e) => ({ ...e, bullets: Array.isArray(e.bullets) ? e.bullets.filter(Boolean).slice(0, 10) : [] })).slice(0, 10)
-      : [],
-    projects: Array.isArray(v.projects) ? (v.projects as CvProject[]).slice(0, 8) : [],
-    skills: Array.isArray(v.skills) ? v.skills.map(String).filter(Boolean).slice(0, 40) : [],
-    certificates: Array.isArray(v.certificates) ? (v.certificates as CvCertificate[]).slice(0, 10) : [],
-    languages: Array.isArray(v.languages) ? (v.languages as CvLanguage[]).slice(0, 8) : [],
-    interests: Array.isArray(v.interests) ? v.interests.map(String).filter(Boolean).slice(0, 12) : [],
+    fullName: str(v.fullName, 120),
+    headline: str(v.headline, 160),
+    email: str(v.email, 160),
+    phone: str(v.phone, 60),
+    location: str(v.location, 120),
+    links: strList(v.links, 6),
+    summary: str(v.summary, 2000),
+    education: objList<CvEducation>(v.education, 8, (e) => ({
+      school: str(e.school, 160), degree: str(e.degree, 160), field: str(e.field, 160),
+      start: str(e.start, 40), end: str(e.end, 40), grade: str(e.grade, 80), details: str(e.details, 600),
+    })),
+    experience: objList<CvExperience>(v.experience, 10, (e) => ({
+      company: str(e.company, 160), role: str(e.role, 160), location: str(e.location, 120),
+      start: str(e.start, 40), end: str(e.end, 40), current: Boolean(e.current), bullets: strList(e.bullets, 10),
+    })),
+    projects: objList<CvProject>(v.projects, 8, (item) => ({
+      name: str(item.name, 160), description: str(item.description, 800), tech: str(item.tech, 200), link: str(item.link, 300),
+    })),
+    skills: strList(v.skills, 40, 60),
+    certificates: objList<CvCertificate>(v.certificates, 10, (c) => ({
+      name: str(c.name, 200), issuer: str(c.issuer, 160), year: str(c.year, 20),
+    })),
+    languages: objList<CvLanguage>(v.languages, 8, (l) => ({ name: str(l.name, 80), level: str(l.level, 80) })),
+    interests: strList(v.interests, 12, 80),
   };
 }
 

@@ -6,6 +6,7 @@ import { requireUser } from '@/lib/auth';
 import { notify } from '@/lib/notify';
 import { audit } from '@/lib/audit';
 import { randomCode } from '@/lib/utils';
+import { scoreAssessment, type AssessmentQuestion } from '@/lib/assessment';
 
 export async function addSkillAction(formData: FormData): Promise<void> {
   const user = await requireUser();
@@ -35,18 +36,16 @@ export async function submitAssessmentAction(formData: FormData): Promise<void> 
   const assessment = await prisma.assessment.findUnique({ where: { id: assessmentId }, include: { skill: true } });
   if (!assessment) redirect('/dashboard/skills?error=Assessment%20not%20found');
 
-  const questions = JSON.parse(assessment.questionsJson) as Array<{ q: string; options: string[]; answer: number; explain?: string }>;
-  let correct = 0;
-  const answers: Array<{ question: number; chosen: number; correct: boolean }> = [];
-  questions.forEach((q, index) => {
-    const chosen = Number(formData.get(`q${index}`));
-    const ok = chosen === q.answer;
-    if (ok) correct += 1;
-    answers.push({ question: index, chosen: Number.isFinite(chosen) ? chosen : -1, correct: ok });
-  });
-
-  const score = Math.round((correct / questions.length) * 100);
-  const passed = score >= assessment.passScore;
+  const questions = JSON.parse(assessment.questionsJson) as AssessmentQuestion[];
+  const result = scoreAssessment(
+    questions,
+    questions.map((_, index) => {
+      const raw = formData.get(`q${index}`);
+      return raw === null || raw === '' ? null : Number(raw);
+    }),
+    assessment.passScore,
+  );
+  const { score, passed, answers } = result;
   await prisma.assessmentAttempt.create({
     data: { userId: user.id, assessmentId, score, passed, answersJson: JSON.stringify(answers) },
   });
