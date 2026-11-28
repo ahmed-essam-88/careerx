@@ -1,0 +1,202 @@
+import Link from 'next/link';
+import {
+  Sparkles, FileText, Briefcase, GraduationCap, ShieldCheck, ArrowRight, Check,
+  Bot, BarChart3, Building2, Users, Lock, Server,
+} from 'lucide-react';
+import { getPlans } from '@/lib/account';
+import { formatMoney } from '@/lib/utils';
+import { getSessionUser } from '@/lib/auth';
+
+const FEATURES = [
+  { icon: Bot, title: 'AI career assistant', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.' },
+  { icon: FileText, title: 'CV builder', body: 'Three templates, live preview, profile sync, multiple versions and one-click PDF export.' },
+  { icon: Briefcase, title: 'Job marketplace', body: 'Search and filter real listings, save roles, apply with a saved CV and track every stage.' },
+  { icon: GraduationCap, title: 'Skills and learning', body: 'Assessments with certificates, free learning paths, progress tracking and a portfolio builder.' },
+  { icon: Building2, title: 'Employer workspace', body: 'Verified company profiles, job publishing, applicant pipeline, interviews and recruitment analytics.' },
+  { icon: ShieldCheck, title: 'Admin console', body: 'Users, companies, moderation, plans, payments, analytics, audit logs and provider settings.' },
+];
+
+export default async function LandingPage() {
+  const [plans, user] = await Promise.all([getPlans(), getSessionUser()]);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-brand-400 to-mint-500 text-sm font-black text-ink">CX</span>
+            <span className="text-sm font-bold tracking-wide text-white">CAREERX</span>
+          </Link>
+          <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+            <a href="#features" className="hover:text-white">Features</a>
+            <a href="#how" className="hover:text-white">How it works</a>
+            <a href="#plans" className="hover:text-white">Plans</a>
+            <a href="#free" className="hover:text-white">Free and open</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            {user ? (
+              <Link href="/dashboard" className="btn-primary btn-sm">Open dashboard</Link>
+            ) : (
+              <>
+                <Link href="/login" className="btn-ghost btn-sm text-slate-300 hover:text-white">Sign in</Link>
+                <Link href="/register" className="btn-primary btn-sm">Get started</Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.18]" style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, #5c82ff 0, transparent 45%), radial-gradient(circle at 80% 0%, #10b981 0, transparent 40%)' }} />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+          <div className="animate-fade-up">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200">
+              <Sparkles size={13} /> Career platform with a self-hosted AI assistant
+            </span>
+            <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Your whole career,<br />
+              <span className="bg-gradient-to-r from-brand-300 to-mint-400 bg-clip-text text-transparent">in one workspace.</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+              Build an ATS-ready CV, get honest AI feedback, find and apply to jobs, prove your skills with assessments,
+              and manage hiring from one platform - built entirely with free and open-source tools.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/register" className="btn-primary">Create free account <ArrowRight size={16} /></Link>
+              <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">Sign in</Link>
+            </div>
+            <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 text-sm">
+              {[['8', 'AI career tools'], ['3', 'CV templates'], ['0', 'Cost to run']].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="text-2xl font-semibold text-white">{value}</dt>
+                  <dd className="text-xs text-slate-400">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative animate-fade-up">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 shadow-2xl backdrop-blur">
+              <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
+                <span>Application pipeline</span><span className="text-mint-400">live</span>
+              </div>
+              <div className="space-y-2">
+                {[
+                  ['Frontend Developer', 'Nile Labs', 'Interview', 'bg-amber-400/15 text-amber-300'],
+                  ['Data Analyst', 'Cairo Insights', 'Shortlisted', 'bg-brand-400/15 text-brand-200'],
+                  ['Product Designer', 'Delta Studio', 'Offer', 'bg-emerald-400/15 text-emerald-300'],
+                  ['Junior Backend Engineer', 'Sahara Cloud', 'In review', 'bg-slate-400/15 text-slate-300'],
+                ].map(([role, company, stage, tone]) => (
+                  <div key={role} className="flex items-center justify-between rounded-lg border border-white/10 bg-ink-soft px-3 py-2.5">
+                    <div>
+                      <p className="text-sm font-medium text-white">{role}</p>
+                      <p className="text-xs text-slate-400">{company} · sample</p>
+                    </div>
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] ${tone}`}>{stage}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 rounded-lg border border-white/10 bg-ink-soft p-3">
+                <p className="text-xs text-slate-400">AI assistant</p>
+                <p className="mt-1 text-sm text-slate-200">“Your CV shows strong React work. Add one measurable result per bullet, and add Docker - it appears in 6 of the 8 roles you saved.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Everything a job search needs</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">Separate experiences for candidates, employers and administrators, backed by one PostgreSQL-ready schema.</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f) => (
+            <div key={f.title} className="card card-pad transition hover:-translate-y-0.5 hover:shadow-lg">
+              <span className="inline-grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-700"><f.icon size={19} /></span>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">{f.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="how" className="border-y border-slate-200 bg-slate-50/70">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3">
+          {[
+            ['1', 'Build your profile', 'Add education, experience, projects and skills once. Everything else reads from it.'],
+            ['2', 'Sharpen your application', 'Run AI reviews, close skill gaps with free resources, and export a tailored CV.'],
+            ['3', 'Apply and track', 'Apply with a saved CV, follow each stage, and keep every message in one place.'],
+          ].map(([step, title, body]) => (
+            <div key={step}>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{step}</span>
+              <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="plans" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Simple plans</h2>
+        <p className="mt-2 text-sm text-slate-600">Premium is activated by bank transfer verified by an administrator. No card details are ever stored.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {plans.map((plan) => (
+            <div key={plan.code} className={`card card-pad ${plan.code === 'PREMIUM' ? 'ring-2 ring-brand-500' : ''}`}>
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-semibold text-slate-900">{plan.name}</h3>
+                {plan.code === 'PREMIUM' ? <span className="badge-brand">Most popular</span> : null}
+              </div>
+              <p className="mt-3 text-3xl font-semibold text-slate-900">
+                {plan.priceCents === 0 ? 'Free' : formatMoney(plan.priceCents, plan.currency)}
+                {plan.priceCents > 0 ? <span className="text-sm font-normal text-slate-500"> / month</span> : null}
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {f}</li>)}
+              </ul>
+              <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>Start {plan.name}</Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="free" className="border-t border-slate-200 bg-ink text-white">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <h2 className="text-2xl font-semibold">Free to run, open to own</h2>
+            <p className="mt-2 max-w-xl text-sm text-slate-300">
+              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and Ollama for AI.
+              There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in
+              FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
+              {['No paid AI APIs', 'No card required', 'Self-hosted auth', 'Owner-controlled payments', 'Full source'].map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1"><Lock size={12} /> {t}</span>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            {[['Users', Users], ['Analytics', BarChart3], ['Server', Server], ['Security', ShieldCheck]].map(([label, Icon]) => {
+              const I = Icon as typeof Users;
+              return (
+                <div key={label as string} className="rounded-lg border border-white/10 bg-white/[0.04] p-3">
+                  <I size={17} className="text-mint-400" />
+                  <p className="mt-2 text-xs text-slate-300">{label as string}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 sm:px-6">
+          <p>© {new Date().getFullYear()} CAREERX. Demo companies and jobs are labelled as sample data.</p>
+          <div className="flex gap-4">
+            <Link href="/login" className="hover:text-slate-800">Sign in</Link>
+            <Link href="/register" className="hover:text-slate-800">Create account</Link>
+            <Link href="/verify" className="hover:text-slate-800">Verify a certificate</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

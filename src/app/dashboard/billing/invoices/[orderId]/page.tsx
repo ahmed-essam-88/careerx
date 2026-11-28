@@ -1,0 +1,59 @@
+import { notFound } from 'next/navigation';
+import { prisma } from '@/lib/db';
+import { requireUser } from '@/lib/auth';
+import { getSettings } from '@/lib/settings';
+import { formatDate, formatMoney } from '@/lib/utils';
+import { PrintTrigger } from '@/components/PrintTrigger';
+
+export const metadata = { title: 'Invoice' };
+
+export default async function InvoicePage({ params }: { params: Promise<{ orderId: string }> }) {
+  const { orderId } = await params;
+  const user = await requireUser();
+  const order = await prisma.order.findFirst({ where: { id: orderId, userId: user.id } });
+  if (!order) notFound();
+  const settings = await getSettings();
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <PrintTrigger auto={false} />
+      <div className="cv-print rounded-xl border border-slate-200 bg-white p-8">
+        <div className="flex items-start justify-between">
+          <div>
+            <p className="text-lg font-bold tracking-wide text-slate-900">{settings['site.name']}</p>
+            <p className="text-xs text-slate-500">{settings['site.supportEmail']}</p>
+          </div>
+          <div className="text-right">
+            <p className="text-sm font-semibold text-slate-900">Invoice</p>
+            <p className="font-mono text-xs text-slate-600">{order.invoiceNo}</p>
+            <p className="text-xs text-slate-500">{formatDate(order.createdAt)}</p>
+          </div>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-slate-500">Billed to</p>
+            <p className="mt-1 font-medium text-slate-900">{user.name}</p>
+            <p className="text-slate-600">{user.email}</p>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-wide text-slate-500">Status</p>
+            <p className="mt-1 font-medium text-slate-900">{order.status}</p>
+            {order.verifiedAt ? <p className="text-xs text-slate-500">Verified {formatDate(order.verifiedAt)}</p> : null}
+          </div>
+        </div>
+        <table className="mt-6 w-full text-sm">
+          <thead><tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500"><th className="py-2">Description</th><th className="py-2 text-right">Amount</th></tr></thead>
+          <tbody>
+            <tr className="border-b border-slate-100"><td className="py-3">{order.planCode} plan · 1 month</td><td className="py-3 text-right">{formatMoney(order.amountCents, order.currency)}</td></tr>
+          </tbody>
+        </table>
+        <div className="mt-4 flex justify-end">
+          <p className="text-base font-semibold text-slate-900">Total {formatMoney(order.amountCents, order.currency)}</p>
+        </div>
+        <p className="mt-8 text-xs text-slate-500">
+          Paid by {order.method === 'MANUAL_TRANSFER' ? 'bank transfer' : order.method.toLowerCase()}{order.reference ? ` · reference ${order.reference}` : ''}. Revenue is recorded against the platform owner&apos;s configured account.
+        </p>
+      </div>
+    </div>
+  );
+}

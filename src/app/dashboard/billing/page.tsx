@@ -1,0 +1,117 @@
+import Link from 'next/link';
+import { Check, Receipt, Wallet } from 'lucide-react';
+import { prisma } from '@/lib/db';
+import { requireUser } from '@/lib/auth';
+import { getAccount } from '@/lib/account';
+import { getSettings } from '@/lib/settings';
+import { formatDate, formatMoney, STATUS_LABELS } from '@/lib/utils';
+import { createOrderAction } from '@/app/actions/billing';
+import { Alert, Badge, Card, SectionTitle } from '@/components/ui';
+
+export const metadata = { title: 'Plan & billing' };
+
+export default async function BillingPage({ searchParams }: { searchParams: Promise<{ message?: string; error?: string }> }) {
+  const params = await searchParams;
+  const user = await requireUser();
+  const account = await getAccount(user);
+  const [orders, settings] = await Promise.all([
+    prisma.order.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } }),
+    getSettings(),
+  ]);
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Plan & billing</h1>
+        <p className="mt-1 text-sm text-slate-600">No card is ever stored. Payments go directly to the platform owner&apos;s account.</p>
+      </div>
+      {params.message ? <Alert tone="success">{params.message}</Alert> : null}
+      {params.error ? <Alert tone="error">{params.error}</Alert> : null}
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Card className="card-pad">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Current plan</p>
+          <p className="mt-2 text-xl font-semibold text-slate-900">{account.plan.name}</p>
+          <p className="mt-1 text-xs text-slate-500">{account.plan.priceCents === 0 ? 'Free' : `${formatMoney(account.plan.priceCents, account.plan.currency)} / month`}</p>
+        </Card>
+        <Card className="card-pad">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">AI runs this month</p>
+          <p className="mt-2 text-xl font-semibold text-slate-900">{account.aiUsed} / {account.plan.aiRunsPerMonth}</p>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="h-full bg-brand-500" style={{ width: `${Math.min(100, (account.aiUsed / account.plan.aiRunsPerMonth) * 100)}%` }} />
+          </div>
+        </Card>
+        <Card className="card-pad">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Saved CVs</p>
+          <p className="mt-2 text-xl font-semibold text-slate-900">{account.cvCount} / {account.plan.cvLimit}</p>
+          <p className="mt-1 text-xs text-slate-500">Delete an old CV to free a slot.</p>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {account.plans.map((plan) => (
+          <Card key={plan.code} className={`card-pad ${plan.code === account.planCode ? 'ring-2 ring-brand-500' : ''}`}>
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold text-slate-900">{plan.name}</h3>
+              {plan.code === account.planCode ? <Badge tone="mint">Current</Badge> : null}
+            </div>
+            <p className="mt-2 text-2xl font-semibold text-slate-900">{plan.priceCents === 0 ? 'Free' : formatMoney(plan.priceCents, plan.currency)}</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
+              {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={14} className="mt-0.5 text-mint-600" /> {f}</li>)}
+            </ul>
+            {plan.code !== account.planCode && plan.priceCents > 0 ? (
+              <form action={createOrderAction} className="mt-4">
+                <input type="hidden" name="planCode" value={plan.code} />
+                <button className="btn-primary w-full"><Wallet size={15} /> Choose {plan.name}</button>
+              </form>
+            ) : null}
+            {plan.code !== account.planCode && plan.priceCents === 0 ? (
+              <p className="mt-4 text-xs text-slate-500">The free plan applies automatically when a paid plan expires.</p>
+            ) : null}
+          </Card>
+        ))}
+      </div>
+
+      <Card className="card-pad">
+        <SectionTitle title="Payment details" subtitle="Configured by the platform owner" />
+        {settings['payments.bankName'] || settings['payments.accountNumber'] || settings['payments.iban'] ? (
+          <dl className="grid gap-2 text-sm sm:grid-cols-2">
+            <div><dt className="text-xs text-slate-500">Bank</dt><dd className="text-slate-800">{settings['payments.bankName'] || '—'}</dd></div>
+            <div><dt className="text-xs text-slate-500">Account name</dt><dd className="text-slate-800">{settings['payments.accountName'] || '—'}</dd></div>
+            <div><dt className="text-xs text-slate-500">Account number</dt><dd className="text-slate-800">{settings['payments.accountNumber'] || '—'}</dd></div>
+            <div><dt className="text-xs text-slate-500">IBAN</dt><dd className="text-slate-800">{settings['payments.iban'] || '—'}</dd></div>
+          </dl>
+        ) : (
+          <Alert tone="warn">The administrator has not published bank details yet. Contact {settings['site.supportEmail']} to pay.</Alert>
+        )}
+        <p className="mt-3 text-xs text-slate-500">{settings['payments.instructions']}</p>
+      </Card>
+
+      <Card className="card-pad">
+        <SectionTitle title="Orders and invoices" subtitle="Manual transfers are verified by an administrator" />
+        {orders.length === 0 ? <p className="text-sm text-slate-500">No orders yet.</p> : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Invoice</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr key={o.id}>
+                    <td className="font-mono text-xs">{o.invoiceNo}</td>
+                    <td>{o.planCode}</td>
+                    <td>{formatMoney(o.amountCents, o.currency)}</td>
+                    <td><Badge tone={o.status === 'PAID' ? 'mint' : o.status === 'AWAITING_VERIFICATION' ? 'amber' : o.status === 'REFUNDED' ? 'violet' : 'slate'}>{STATUS_LABELS[o.status] ?? o.status}</Badge></td>
+                    <td className="text-slate-500">{formatDate(o.createdAt)}</td>
+                    <td className="text-right">
+                      {o.status === 'PAID' ? <Link href={`/dashboard/billing/invoices/${o.id}`} className="btn-ghost btn-sm"><Receipt size={13} /> Invoice</Link> : null}
+                      {o.status === 'PENDING' ? <Link href={`/dashboard/billing/checkout/${o.id}`} className="btn-secondary btn-sm">Continue</Link> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+    </div>
+  );
+}

@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #2442d8;
+  --brand-soft: #eef2ff;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  @apply bg-[#f6f7fb] text-slate-800 antialiased;
+}
+
+::selection { background: #c7d2fe; color: #111827; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+  .btn-secondary { @apply btn bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+  .card { @apply rounded-xl border border-slate-200/80 bg-white shadow-card; }
+  .card-pad { @apply p-5 sm:p-6; }
+
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm
+      placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .textarea { @apply input min-h-[110px] leading-relaxed; }
+  .select { @apply input pr-8; }
+
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .badge-slate { @apply badge bg-slate-100 text-slate-700; }
+  .badge-brand { @apply badge bg-brand-50 text-brand-700; }
+  .badge-mint { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-amber { @apply badge bg-amber-50 text-amber-700; }
+  .badge-rose { @apply badge bg-rose-50 text-rose-700; }
+  .badge-violet { @apply badge bg-violet-50 text-violet-700; }
+
+  .table-wrap { @apply w-full overflow-x-auto rounded-xl border border-slate-200 bg-white; }
+  .table { @apply w-full min-w-[640px] text-left text-sm; }
+  .table thead th { @apply border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .table tbody td { @apply border-b border-slate-100 px-4 py-3 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+
+  .nav-link {
+    @apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-300/90 transition hover:bg-white/5 hover:text-white;
+  }
+  .nav-link-active { @apply bg-white/10 text-white font-medium; }
+
+  .prose-ai h1, .prose-ai h2, .prose-ai h3 { @apply mt-4 mb-2 font-semibold text-slate-900; }
+  .prose-ai h1 { @apply text-lg; }
+  .prose-ai h2 { @apply text-base; }
+  .prose-ai h3 { @apply text-sm; }
+  .prose-ai p { @apply my-2 leading-relaxed; }
+  .prose-ai ul { @apply my-2 list-disc space-y-1 pl-5; }
+  .prose-ai ol { @apply my-2 list-decimal space-y-1 pl-5; }
+  .prose-ai table { @apply my-3 w-full border-collapse text-sm; }
+  .prose-ai th, .prose-ai td { @apply border border-slate-200 px-2 py-1.5 text-left align-top; }
+  .prose-ai code { @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em]; }
+  .prose-ai strong { @apply font-semibold text-slate-900; }
+}
+
+/* CV print styles: only the CV sheet is printed. */
+@media print {
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .cv-print { display: block !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; }
+  .print-root { padding: 0 !important; }
+  @page { size: A4; margin: 12mm; }
+}

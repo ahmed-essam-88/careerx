@@ -1,0 +1,170 @@
+import Link from 'next/link';
+import { GraduationCap, Award, ExternalLink, Trash2, Plus } from 'lucide-react';
+import { prisma } from '@/lib/db';
+import { requireUser } from '@/lib/auth';
+import { csvToList, formatDate } from '@/lib/utils';
+import { addProjectAction, addSkillAction, removeProjectAction, removeSkillAction } from '@/app/actions/skills';
+import { Alert, Badge, Card, EmptyState, SectionTitle } from '@/components/ui';
+
+export const metadata = { title: 'Skills & learning' };
+
+export default async function SkillsPage({ searchParams }: { searchParams: Promise<{ message?: string; error?: string; skill?: string }> }) {
+  const params = await searchParams;
+  const user = await requireUser();
+
+  const [catalog, mine, assessments, attempts, certificates, projects, resources] = await Promise.all([
+    prisma.skill.findMany({ orderBy: { name: 'asc' } }),
+    prisma.userSkill.findMany({ where: { userId: user.id }, include: { skill: true }, orderBy: { level: 'desc' } }),
+    prisma.assessment.findMany({ include: { skill: true } }),
+    prisma.assessmentAttempt.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 10 }),
+    prisma.certificate.findMany({ where: { userId: user.id }, orderBy: { issuedAt: 'desc' } }),
+    prisma.portfolioProject.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } }),
+    prisma.learningResource.findMany({ where: { free: true }, orderBy: [{ skillSlug: 'asc' }, { level: 'asc' }], take: 60 }),
+  ]);
+
+  const mySkillIds = new Set(mine.map((s) => s.skillId));
+  const available = catalog.filter((s) => !mySkillIds.has(s.id));
+  const focusSlug = params.skill ?? mine[0]?.skill.slug;
+  const shownResources = focusSlug ? resources.filter((r) => r.skillSlug === focusSlug) : resources.slice(0, 12);
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Skills & learning</h1>
+        <p className="mt-1 text-sm text-slate-600">Prove skills with assessments, close gaps with free resources, and build a portfolio.</p>
+      </div>
+      {params.message ? <Alert tone="success">{params.message}</Alert> : null}
+      {params.error ? <Alert tone="error">{params.error}</Alert> : null}
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card className="card-pad">
+          <SectionTitle title="My skills" subtitle={`${mine.length} saved`} />
+          {mine.length === 0 ? <p className="text-sm text-slate-500">No skills yet - add a few below.</p> : null}
+          <div className="space-y-2">
+            {mine.map((s) => (
+              <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                <div>
+                  <p className="text-sm font-medium text-slate-800">{s.skill.name} {s.verified ? <Badge tone="mint">verified</Badge> : null}</p>
+                  <p className="text-xs text-slate-500">{s.skill.category} · level {s.level}/5 · {s.source.toLowerCase()}</p>
+                </div>
+                <form action={removeSkillAction}>
+                  <input type="hidden" name="skillId" value={s.skillId} />
+                  <button className="btn-ghost btn-sm text-rose-600" aria-label="Remove"><Trash2 size={13} /></button>
+                </form>
+              </div>
+            ))}
+          </div>
+          <form action={addSkillAction} className="mt-4 flex flex-wrap items-end gap-2">
+            <label className="min-w-[180px] flex-1"><span className="label">Add a skill</span>
+              <select name="skillId" className="select" required>
+                <option value="">Choose…</option>
+                {available.map((s) => <option key={s.id} value={s.id}>{s.name} · {s.category}</option>)}
+              </select></label>
+            <label className="w-24"><span className="label">Level</span>
+              <select name="level" className="select" defaultValue="2">
+                {[1, 2, 3, 4, 5].map((l) => <option key={l} value={l}>{l}</option>)}
+              </select></label>
+            <button className="btn-primary"><Plus size={14} /> Add</button>
+          </form>
+        </Card>
+
+        <Card className="card-pad">
+          <SectionTitle title="Assessments" subtitle="Pass at 70% or above to earn a verified certificate" />
+          <div className="space-y-2">
+            {assessments.map((a) => {
+              const last = attempts.find((x) => x.assessmentId === a.id);
+              return (
+                <div key={a.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                  <div>
+                    <p className="text-sm font-medium text-slate-800">{a.title}</p>
+                    <p className="text-xs text-slate-500">{a.skill.name} · pass {a.passScore}%{last ? ` · last score ${last.score}%` : ''}</p>
+                  </div>
+                  <Link href={`/dashboard/skills/assessment/${a.id}`} className="btn-secondary btn-sm">Take</Link>
+                </div>
+              );
+            })}
+          </div>
+          {attempts.length ? (
+            <p className="mt-3 text-xs text-slate-500">Last attempt: {formatDate(attempts[0].createdAt)} · {attempts[0].score}%</p>
+          ) : null}
+        </Card>
+      </div>
+
+      <Card className="card-pad">
+        <SectionTitle title="Learning resources" subtitle="Free, real resources - no affiliate links" action={mine.length ? (
+          <form className="flex items-end gap-2">
+            <select name="skill" defaultValue={focusSlug ?? ''} className="select w-48">
+              <option value="">All skills</option>
+              {mine.map((s) => <option key={s.id} value={s.skill.slug}>{s.skill.name}</option>)}
+            </select>
+            <button className="btn-secondary btn-sm">Filter</button>
+          </form>
+        ) : undefined} />
+        {shownResources.length === 0 ? <p className="text-sm text-slate-500">No resources for this skill yet.</p> : null}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {shownResources.map((r) => (
+            <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-200 p-3 transition hover:border-brand-300 hover:bg-brand-50/30">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm font-medium text-slate-900">{r.title}</p>
+                <ExternalLink size={13} className="mt-0.5 text-slate-400" />
+              </div>
+              <p className="mt-0.5 text-xs text-slate-500">{r.provider} · {r.format.toLowerCase()} · {r.level.toLowerCase()}</p>
+              {r.description ? <p className="mt-1.5 text-xs text-slate-600">{r.description}</p> : null}
+            </a>
+          ))}
+        </div>
+      </Card>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card className="card-pad">
+          <SectionTitle title="Certificates" subtitle="Public verification link included" />
+          {certificates.length === 0 ? <p className="text-sm text-slate-500">Pass an assessment to earn your first certificate.</p> : null}
+          <div className="space-y-2">
+            {certificates.map((c) => (
+              <div key={c.id} className="rounded-lg border border-slate-200 px-3 py-2">
+                <p className="flex items-center gap-2 text-sm font-medium text-slate-800"><Award size={14} className="text-amber-500" /> {c.title}</p>
+                <p className="text-xs text-slate-500">{c.issuer} · {formatDate(c.issuedAt)}{c.score ? ` · ${c.score}%` : ''}</p>
+                <Link href={`/verify/${c.code}`} className="text-xs text-brand-700 hover:underline">Verify: {c.code}</Link>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card className="card-pad">
+          <SectionTitle title="Portfolio" subtitle={`${projects.length} project${projects.length === 1 ? '' : 's'}`} />
+          <div className="space-y-2">
+            {projects.map((p) => (
+              <div key={p.id} className="rounded-lg border border-slate-200 px-3 py-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-medium text-slate-800">{p.title}</p>
+                    <p className="text-xs text-slate-600">{p.description}</p>
+                    {p.skillsCsv ? <p className="mt-1 text-xs text-slate-500">{csvToList(p.skillsCsv).join(' · ')}</p> : null}
+                    <div className="mt-1 flex gap-3 text-xs">
+                      {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">Live</a> : null}
+                      {p.repoUrl ? <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">Code</a> : null}
+                    </div>
+                  </div>
+                  <form action={removeProjectAction}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <button className="btn-ghost btn-sm text-rose-600"><Trash2 size={13} /></button>
+                  </form>
+                </div>
+              </div>
+            ))}
+          </div>
+          <form action={addProjectAction} className="mt-4 space-y-2">
+            <input name="title" className="input" placeholder="Project title" required />
+            <textarea name="description" className="textarea" rows={2} placeholder="What you built and the result" required />
+            <div className="grid gap-2 sm:grid-cols-2">
+              <input name="url" className="input" placeholder="Live link" />
+              <input name="repoUrl" className="input" placeholder="Code link" />
+            </div>
+            <input name="skills" className="input" placeholder="Skills used (comma separated)" />
+            <button className="btn-secondary w-full"><Plus size={14} /> Add project</button>
+          </form>
+        </Card>
+      </div>
+    </div>
+  );
+}
