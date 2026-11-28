@@ -10,7 +10,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
     "test": "vitest run",
-    "lint": "next lint"
+    "lint": "next lint",
+    "vercel-build": "prisma generate --schema prisma/schema.postgres.prisma && prisma db push --schema prisma/schema.postgres.prisma --skip-generate && tsx prisma/seed.ts && next build",
+    "db:push:pg": "prisma db push --schema prisma/schema.postgres.prisma"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

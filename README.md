@@ -74,3 +74,5 @@ Revenue, payment details and platform settings live in the database and are edit
 ## Licence
 
 MIT for the application code. Sample data and third-party resources keep their own terms (see FREE_SERVICES.md).
+
+For a serverless host such as Vercel (no persistent disk), use the Postgres schema and the `vercel-build` script: see DEPLOYMENT.md.

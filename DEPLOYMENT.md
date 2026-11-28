@@ -85,3 +85,20 @@ Mount a volume for `/app/prisma` (SQLite) and `/app/storage` (uploads), or point
 - [ ] Replace sample companies and jobs with real ones (they are labelled "sample")
 - [ ] Set up backups and test a restore
 - [ ] Serve over HTTPS (secure cookies require it)
+
+## Deploying to Vercel (Hobby) with a free Postgres
+
+Vercel's filesystem is ephemeral, so the SQLite file cannot persist there. The repo ships a Postgres copy of the schema at `prisma/schema.postgres.prisma`, and a `vercel-build` script that generates the client from it, pushes the schema, seeds the sample data and builds the app.
+
+1. Create a free Postgres database with no card required (Neon free tier, directly or through Vercel Storage).
+2. In Vercel, set the build command to `npm run vercel-build` and add these environment variables:
+   - `DATABASE_URL` - the Postgres connection string (use the pooled/direct URL Prisma needs for `db push`)
+   - `AUTH_SECRET` - a long random string
+   - `APP_URL` - `https://<your-project>.vercel.app`
+   - `ADMIN_EMAILS` - comma-separated emails that become administrators on registration
+   - `STORAGE_DRIVER` - `db` (uploads stored in Postgres, since the filesystem is ephemeral)
+   - `AI_PROVIDER` - leave `ollama` with no reachable model: the app shows an honest "AI unavailable" state
+3. Deploy. The build pushes the schema and seeds plans, skills, assessments, resources and clearly labelled sample companies/jobs.
+4. Register an account and sign in to confirm the database is live.
+
+Vercel Hobby is for non-commercial use only. See FREE_SERVICES.md.
