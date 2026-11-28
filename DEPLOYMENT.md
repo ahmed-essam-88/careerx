@@ -102,3 +102,5 @@ Vercel's filesystem is ephemeral, so the SQLite file cannot persist there. The r
 4. Register an account and sign in to confirm the database is live.
 
 Vercel Hobby is for non-commercial use only. See FREE_SERVICES.md.
+
+Live demo note: the Vercel demo uses a free Prisma Postgres database (Vercel Storage, free plan, no card).
