@@ -77,7 +77,7 @@ export function AiAssistant({
           <p className="mt-1 text-sm text-slate-800">{status.model}</p>
           <p className="text-xs text-slate-500">{status.provider} · {left} runs left</p>
           <div className={`mt-3 rounded-lg px-3 py-2 text-xs ${status.available ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900'}`}>
-            {status.available ? 'Local model connected.' : status.message}
+            {status.available ? 'Model connected.' : status.message}
           </div>
           {!profileReady ? <p className="mt-3 text-xs text-slate-500">Your profile is thin. Add education, projects and skills for better answers.</p> : null}
         </div>
@@ -116,7 +116,7 @@ export function AiAssistant({
               {running ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />} {running ? 'Thinking…' : 'Run'}
             </button>
             {left <= 0 ? <span className="text-sm text-amber-700">Monthly AI limit reached.</span> : null}
-            <span className="text-xs text-slate-500">Runs on your own machine. Nothing is sent to a paid API.</span>
+            <span className="text-xs text-slate-500">Free to use. What you type is sent to a free shared service.</span>
           </div>
         </div>
 
@@ -130,7 +130,7 @@ export function AiAssistant({
         {output ? (
           <div className="card card-pad">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs text-slate-500">{meta ? `${meta.provider} · ${meta.model}` : 'Local model'}</p>
+              <p className="text-xs text-slate-500">{meta ? `${meta.provider} · ${meta.model}` : 'Model'}</p>
               <button onClick={copy} className="btn-secondary btn-sm">{copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}</button>
             </div>
             <Markdown text={output} />

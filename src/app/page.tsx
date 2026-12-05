@@ -163,7 +163,7 @@ export default async function LandingPage() {
           <div>
             <h2 className="text-2xl font-semibold">Free to run, open to own</h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">
-              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and Ollama for the assistant.
+              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and a free shared model service for the assistant.
               There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in
               FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.
             </p>
