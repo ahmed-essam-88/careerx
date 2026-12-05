@@ -163,12 +163,12 @@ export default async function LandingPage() {
           <div>
             <h2 className="text-2xl font-semibold">Free to run, open to own</h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">
-              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and Ollama for AI.
+              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and Ollama for the assistant.
               There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in
               FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.
             </p>
             <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
-              {['No paid AI APIs', 'No card required', 'Self-hosted auth', 'Owner-controlled payments', 'Full source'].map((t) => (
+              {['No paid APIs', 'No card required', 'Self-hosted auth', 'Owner-controlled payments', 'Full source'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1"><Lock size={12} /> {t}</span>
               ))}
             </div>
