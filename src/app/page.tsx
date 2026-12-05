@@ -8,7 +8,7 @@ import { formatMoney } from '@/lib/utils';
 import { getSessionUser } from '@/lib/auth';
 
 const FEATURES = [
-  { icon: Bot, title: 'AI career assistant', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.' },
+  { icon: Bot, title: 'Career assistant', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.' },
   { icon: FileText, title: 'CV builder', body: 'Three templates, live preview, profile sync, multiple versions and one-click PDF export.' },
   { icon: Briefcase, title: 'Job marketplace', body: 'Search and filter real listings, save roles, apply with a saved CV and track every stage.' },
   { icon: GraduationCap, title: 'Skills and learning', body: 'Assessments with certificates, free learning paths, progress tracking and a portfolio builder.' },
@@ -51,14 +51,14 @@ export default async function LandingPage() {
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200">
-              <Sparkles size={13} /> Career platform with a self-hosted AI assistant
+              <Sparkles size={13} /> Career platform with a self-hosted assistant
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Your whole career,<br />
               <span className="bg-gradient-to-r from-brand-300 to-mint-400 bg-clip-text text-transparent">in one workspace.</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
-              Build an ATS-ready CV, get honest AI feedback, find and apply to jobs, prove your skills with assessments,
+              Build an ATS-ready CV, get honest feedback, find and apply to jobs, prove your skills with assessments,
               and manage hiring from one platform - built entirely with free and open-source tools.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -66,7 +66,7 @@ export default async function LandingPage() {
               <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">Sign in</Link>
             </div>
             <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 text-sm">
-              {[['8', 'AI career tools'], ['3', 'CV templates'], ['0', 'Cost to run']].map(([value, label]) => (
+              {[['8', 'Career tools'], ['3', 'CV templates'], ['0', 'Cost to run']].map(([value, label]) => (
                 <div key={label}>
                   <dt className="text-2xl font-semibold text-white">{value}</dt>
                   <dd className="text-xs text-slate-400">{label}</dd>
@@ -97,7 +97,7 @@ export default async function LandingPage() {
                 ))}
               </div>
               <div className="mt-3 rounded-lg border border-white/10 bg-ink-soft p-3">
-                <p className="text-xs text-slate-400">AI assistant</p>
+                <p className="text-xs text-slate-400">Career assistant</p>
                 <p className="mt-1 text-sm text-slate-200">“Your CV shows strong React work. Add one measurable result per bullet, and add Docker - it appears in 6 of the 8 roles you saved.”</p>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default async function LandingPage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3">
           {[
             ['1', 'Build your profile', 'Add education, experience, projects and skills once. Everything else reads from it.'],
-            ['2', 'Sharpen your application', 'Run AI reviews, close skill gaps with free resources, and export a tailored CV.'],
+            ['2', 'Sharpen your application', 'Run reviews, close skill gaps with free resources, and export a tailored CV.'],
             ['3', 'Apply and track', 'Apply with a saved CV, follow each stage, and keep every message in one place.'],
           ].map(([step, title, body]) => (
             <div key={step}>
