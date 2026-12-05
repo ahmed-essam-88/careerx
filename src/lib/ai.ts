@@ -9,7 +9,7 @@ export type AiStatus = {
 };
 
 const provider = () => (process.env.AI_PROVIDER ?? 'ollama').toLowerCase();
-const baseUrl = () => (process.env.AI_BASE_URL ?? 'http://127.0.0.1:11434').replace(/\/$/, '');
+const baseUrl = () => (process.env.AI_BASE_URL ?? 'https://ahmed-essam-portfolio-tau.vercel.app').replace(/\/$/, '');
 const model = () => process.env.AI_MODEL ?? 'llama3.2';
 const timeoutMs = () => Number(process.env.AI_TIMEOUT_MS ?? 120000);
 
