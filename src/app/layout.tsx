@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'CAREERX — AI-powered career platform', template: '%s · CAREERX' },
+  title: { default: 'CAREERX — self-hosted career platform', template: '%s · CAREERX' },
   description:
-    'CAREERX connects candidates, employers and learning in one place: CV builder, AI career assistant, job marketplace, skills assessments and hiring dashboards.',
+    'CAREERX connects candidates, employers and learning in one place: CV builder, career assistant, job marketplace, skills assessments and hiring dashboards.',
   applicationName: 'CAREERX',
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 };
