@@ -131,6 +131,26 @@ export function enumLabel(value: string, lang: 'en' | 'ar' = 'en'): string {
   return value.replace(/_/g, ' ').toLowerCase();
 }
 
+
+const FEATURE_AR: Record<string, string> = {
+  '2 saved CVs': 'سيرتان محفوظتان',
+  '30 saved CVs': '30 سيرة محفوظة',
+  'Unlimited applications': 'طلبات غير محدودة',
+  'Skills assessments and certificates': 'اختبارات مهارات وشهادات',
+  'Priority support': 'دعم أولوية',
+  'Employer listing credits': 'أرصدة إعلانات وظائف',
+};
+
+/** Plan feature text stored in the database, shown in the active language. */
+export function planFeature(feature: string, lang: 'en' | 'ar' = 'en'): string {
+  if (lang !== 'ar') return feature;
+  const fixed = FEATURE_AR[feature];
+  if (fixed) return fixed;
+  const runs = feature.match(/^(\d+)\s+(?:AI\s+)?runs per month$/i);
+  if (runs) return `${runs[1]} محاولة مساعد في الشهر`;
+  return feature;
+}
+
 export function statusLabel(status: string, lang: 'en' | 'ar' = 'en'): string {
   const map = lang === 'ar' ? STATUS_LABELS_AR : STATUS_LABELS;
   return map[status] ?? status;

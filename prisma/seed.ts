@@ -137,7 +137,7 @@ async function main() {
     update: {},
     create: {
       code: 'FREE', name: 'Starter', priceCents: 0, currency: 'EGP',
-      featuresJson: JSON.stringify(['20 AI runs per month', '2 saved CVs', 'Unlimited applications', 'Skills assessments and certificates']),
+      featuresJson: JSON.stringify(['20 assistant runs per month', '2 saved CVs', 'Unlimited applications', 'Skills assessments and certificates']),
       aiRunsPerMonth: 20, cvLimit: 2, jobPostsLimit: 1,
     },
   });
@@ -146,7 +146,7 @@ async function main() {
     update: {},
     create: {
       code: 'PREMIUM', name: 'Premium', priceCents: 24900, currency: 'EGP',
-      featuresJson: JSON.stringify(['400 AI runs per month', '30 saved CVs', 'Priority support', 'Employer listing credits']),
+      featuresJson: JSON.stringify(['400 assistant runs per month', '30 saved CVs', 'Priority support', 'Employer listing credits']),
       aiRunsPerMonth: 400, cvLimit: 30, jobPostsLimit: 10,
     },
   });

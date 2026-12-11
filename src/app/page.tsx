@@ -4,7 +4,7 @@ import {
   Bot, BarChart3, Building2, Users, Lock, Server,
 } from 'lucide-react';
 import { getPlans } from '@/lib/account';
-import { formatMoney } from '@/lib/utils';
+import { planFeature, formatMoney } from '@/lib/utils';
 import { getSessionUser } from '@/lib/auth';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -148,11 +148,11 @@ export default async function LandingPage() {
                 {plan.code === 'PREMIUM' ? <span className="badge-brand">{t(lang, "Most popular", "الأكثر استخدامًا")}</span> : null}
               </div>
               <p className="mt-3 text-3xl font-semibold text-slate-900">
-                {plan.priceCents === 0 ? 'Free' : formatMoney(plan.priceCents, plan.currency)}
+                {plan.priceCents === 0 ? t(lang, 'Free', 'مجاني') : formatMoney(plan.priceCents, plan.currency)}
                 {plan.priceCents > 0 ? <span className="text-sm font-normal text-slate-500"> {t(lang, "/ month", "/ شهر")}</span> : null}
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {f}</li>)}
+                {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {planFeature(f, lang)}</li>)}
               </ul>
               <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>{t(lang, 'Start', 'ابدأ')} {plan.name}</Link>
             </div>
