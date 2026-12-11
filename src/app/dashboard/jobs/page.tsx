@@ -3,7 +3,7 @@ import { Search, MapPin, Briefcase, Bookmark, SlidersHorizontal } from 'lucide-r
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
-import { csvToList, formatDate, truncate } from '@/lib/utils';
+import { csvToList, formatDate, truncate , enumLabel} from '@/lib/utils';
 import { toggleSaveJobAction } from '@/app/actions/jobs';
 import { Badge, Card, EmptyState, Pagination, SampleDataNotice } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
@@ -55,7 +55,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Find jobs", "دوّر على وظائف")}</h1>
-        <p className="mt-1 text-sm text-slate-600">{total} open role{total === 1 ? '' : 's'} · filter by location, skills, category and level</p>
+        <p className="mt-1 text-sm text-slate-600">{t(lang, `${total} open roles · filter by location, skills, category and level`, `${total} وظيفة مفتوحة · فلتر بالمكان والمهارات والتصنيف والمستوى`)}</p>
       </div>
 
       <SampleDataNotice compact />
@@ -83,14 +83,14 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
             <span className="label">{t(lang, "Level", "المستوى")}</span>
             <select name="level" defaultValue={params.level ?? ''} className="select">
               <option value="">{t(lang, "Any level", "أي مستوى")}</option>
-              {LEVELS.map((l) => <option key={l} value={l}>{l.charAt(0) + l.slice(1).toLowerCase()}</option>)}
+              {LEVELS.map((l) => <option key={l} value={l}>{enumLabel(l, lang)}</option>)}
             </select>
           </label>
           <label className="block">
             <span className="label">{t(lang, "Type", "النوع")}</span>
             <select name="type" defaultValue={params.type ?? ''} className="select">
               <option value="">{t(lang, "Any type", "أي نوع")}</option>
-              {TYPES.map((t) => <option key={t} value={t}>{t.replace('_', ' ').toLowerCase()}</option>)}
+              {TYPES.map((t) => <option key={t} value={t}>{enumLabel(t, lang)}</option>)}
             </select>
           </label>
           <label className="flex items-end gap-2 pb-2 text-sm text-slate-700">
@@ -115,12 +115,12 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                       {job.isSample ? <Badge tone="amber">{t(lang, "sample", "تجريبي")}</Badge> : null}
                       {job.featured ? <Badge tone="violet">{t(lang, "featured", "مميزة")}</Badge> : null}
                     </div>
-                    <p className="mt-0.5 text-sm text-slate-600">{job.company.name}{job.company.verificationStatus === 'VERIFIED' ? ' · verified' : ''}</p>
+                    <p className="mt-0.5 text-sm text-slate-600">{job.company.name}{job.company.verificationStatus === 'VERIFIED' ? t(lang, ' · verified', ' · موثقة') : ''}</p>
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-                      <span className="inline-flex items-center gap-1"><MapPin size={12} /> {job.location}{job.remote ? ' · remote' : ''}</span>
-                      <span className="inline-flex items-center gap-1"><Briefcase size={12} /> {job.employmentType.replace('_', ' ').toLowerCase()} · {job.experienceLevel.toLowerCase()}</span>
-                      <span>Posted {formatDate(job.createdAt)}</span>
-                      <span>{job._count.applications} applicant{job._count.applications === 1 ? '' : 's'}</span>
+                      <span className="inline-flex items-center gap-1"><MapPin size={12} /> {job.location}{job.remote ? t(lang, ' · remote', ' · عن بعد') : ''}</span>
+                      <span className="inline-flex items-center gap-1"><Briefcase size={12} /> {enumLabel(job.employmentType, lang)} · {enumLabel(job.experienceLevel, lang)}</span>
+                      <span>{t(lang, 'Posted', 'نُشر')} {formatDate(job.createdAt)}</span>
+                      <span>{t(lang, `${job._count.applications} applicants`, `${job._count.applications} متقدم`)}</span>
                     </div>
                     {skills.length ? (
                       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -134,7 +134,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                       <input type="hidden" name="jobId" value={job.id} />
                       <input type="hidden" name={t(lang, "back", "رجوع")} value="/dashboard/jobs" />
                       <button className={`btn-secondary btn-sm ${savedIds.has(job.id) ? 'text-brand-700' : ''}`}>
-                        <Bookmark size={13} fill={savedIds.has(job.id) ? 'currentColor' : 'none'} /> {savedIds.has(job.id) ? 'Saved' : 'Save'}
+                        <Bookmark size={13} fill={savedIds.has(job.id) ? 'currentColor' : 'none'} /> {savedIds.has(job.id) ? t(lang, 'Saved', 'محفوظة') : t(lang, 'Save', 'احفظ')}
                       </button>
                     </form>
                     <Link href={`/dashboard/jobs/${job.id}`} className="btn-primary btn-sm">{t(lang, "View role", "اعرض الوظيفة")}</Link>

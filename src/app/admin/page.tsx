@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Users, Building2, Briefcase, Wallet, FileWarning, Sparkles } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { getAiStatus } from '@/lib/ai';
-import { formatDate, formatMoney, timeAgo } from '@/lib/utils';
+import { formatDate, formatMoney, timeAgo , statusLabel} from '@/lib/utils';
 import { Badge, Card, SectionTitle, StatCard } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -91,7 +91,7 @@ export default async function AdminOverview() {
                   <td>{o.user?.email ?? '—'}</td>
                   <td>{o.planCode}</td>
                   <td>{formatMoney(o.amountCents, o.currency)}</td>
-                  <td>{o.status}</td>
+                  <td>{statusLabel(o.status, lang)}</td>
                   <td className="text-slate-500">{formatDate(o.createdAt)}</td>
                 </tr>
               ))}

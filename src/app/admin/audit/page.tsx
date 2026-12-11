@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db';
-import { formatDateTime } from '@/lib/utils';
+import { formatDateTime , statusLabel} from '@/lib/utils';
 import { Badge, Card, SectionTitle } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -48,11 +48,11 @@ export default async function AdminAuditPage() {
               <summary className="flex cursor-pointer items-center justify-between text-sm">
                 <span className="font-medium text-slate-800">{email.subject}</span>
                 <span className="flex items-center gap-2 text-xs text-slate-500">
-                  <Badge tone={email.status === 'SENT' ? 'mint' : email.status === 'FAILED' ? 'rose' : 'slate'}>{email.status.toLowerCase()}</Badge>
+                  <Badge tone={email.status === 'SENT' ? 'mint' : email.status === 'FAILED' ? 'rose' : 'slate'}>{statusLabel(email.status, lang)}</Badge>
                   {formatDateTime(email.createdAt)}
                 </span>
               </summary>
-              <p className="mt-2 text-xs text-slate-500">To: {email.to}</p>
+              <p className="mt-2 text-xs text-slate-500">{t(lang, 'To:', 'إلى:')} {email.to}</p>
               <pre className="mt-1 whitespace-pre-wrap rounded bg-slate-50 p-2 text-xs text-slate-700">{email.body}</pre>
             </details>
           ))}

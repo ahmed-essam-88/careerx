@@ -31,7 +31,7 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
       style={{ padding: compact ? '28px 34px' : '40px 46px', minHeight: '1000px' }}
     >
       <header className={template === 'modern' ? 'border-l-4 pl-4' : serif ? 'text-center' : ''} style={template === 'modern' ? { borderColor: accent } : undefined}>
-        <h1 className={`${compact ? 'text-[24px]' : 'text-[30px]'} font-bold leading-tight text-slate-900`}>{data.fullName || 'Your Name'}</h1>
+        <h1 className={`${compact ? 'text-[24px]' : 'text-[30px]'} font-bold leading-tight text-slate-900`}>{data.fullName || t(lang, 'Your Name', 'اسمك')}</h1>
         {data.headline ? <p className="mt-0.5 text-[13px] font-medium" style={{ color: accent }}>{data.headline}</p> : null}
         <p className="mt-1.5 text-[11px] text-slate-600">
           {[data.email, data.phone, data.location].filter(Boolean).join('  ·  ')}
@@ -85,7 +85,7 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
             {data.education.map((e, i) => (
               <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <p className="text-slate-800">
-                  <span className="font-semibold">{e.degree || 'Degree'}</span>
+                  <span className="font-semibold">{e.degree || t(lang, 'Degree', 'المؤهل')}</span>
                   {e.field ? `, ${e.field}` : ''} — {e.school}
                   {e.grade ? <span className="text-slate-500"> · {e.grade}</span> : null}
                 </p>

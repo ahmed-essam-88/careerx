@@ -41,17 +41,17 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
           <div>
             <p className="text-xs uppercase tracking-wide text-slate-500">{t(lang, "Status", "الحالة")}</p>
             <p className="mt-1 font-medium text-slate-900">{order.status}</p>
-            {order.verifiedAt ? <p className="text-xs text-slate-500">Verified {formatDate(order.verifiedAt)}</p> : null}
+            {order.verifiedAt ? <p className="text-xs text-slate-500">{t(lang, 'Verified', 'متأكد')} {formatDate(order.verifiedAt)}</p> : null}
           </div>
         </div>
         <table className="mt-6 w-full text-sm">
           <thead><tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500"><th className="py-2">{t(lang, "Description", "الوصف")}</th><th className="py-2 text-right">{t(lang, "Amount", "المبلغ")}</th></tr></thead>
           <tbody>
-            <tr className="border-b border-slate-100"><td className="py-3">{order.planCode} plan · 1 month</td><td className="py-3 text-right">{formatMoney(order.amountCents, order.currency)}</td></tr>
+            <tr className="border-b border-slate-100"><td className="py-3">{order.planCode} · {t(lang, '1 month', 'شهر واحد')}</td><td className="py-3 text-right">{formatMoney(order.amountCents, order.currency)}</td></tr>
           </tbody>
         </table>
         <div className="mt-4 flex justify-end">
-          <p className="text-base font-semibold text-slate-900">Total {formatMoney(order.amountCents, order.currency)}</p>
+          <p className="text-base font-semibold text-slate-900">{t(lang, 'Total', 'الإجمالي')} {formatMoney(order.amountCents, order.currency)}</p>
         </div>
         <p className="mt-8 text-xs text-slate-500">
           Paid by {order.method === 'MANUAL_TRANSFER' ? 'bank transfer' : order.method.toLowerCase()}{order.reference ? ` · reference ${order.reference}` : ''}. Revenue is recorded against the platform owner&apos;s configured account.

@@ -23,7 +23,7 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Job listings", "قوائم الوظائف")}</h1>
-          <p className="mt-1 text-sm text-slate-600">{jobs.length} listing{jobs.length === 1 ? '' : 's'}</p>
+          <p className="mt-1 text-sm text-slate-600">{t(lang, `${jobs.length} listings`, `${jobs.length} إعلان`)}</p>
         </div>
         <Link href="/employer/jobs/new" className="btn-primary">{t(lang, "Post a job", "انشر وظيفة")}</Link>
       </div>
@@ -50,7 +50,7 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
                   <form action={setJobStatusAction}>
                     <input type="hidden" name="id" value={job.id} />
                     <input type="hidden" name="status" value={job.status === 'PUBLISHED' ? 'CLOSED' : 'PUBLISHED'} />
-                    <button className="btn-ghost btn-sm">{job.status === 'PUBLISHED' ? 'Close' : 'Publish'}</button>
+                    <button className="btn-ghost btn-sm">{job.status === 'PUBLISHED' ? t(lang, 'Close', 'قفل') : t(lang, 'Publish', 'نشر')}</button>
                   </form>
                 </div>
               </div>

@@ -25,7 +25,7 @@ export default async function ApplicationsPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Applications", "الطلبات")}</h1>
-        <p className="mt-1 text-sm text-slate-600">{active.length} active · {closed.length} closed</p>
+        <p className="mt-1 text-sm text-slate-600">{t(lang, `${active.length} active · ${closed.length} closed`, `${active.length} نشط · ${closed.length} مقفول`)}</p>
       </div>
       {applications.length === 0 ? (
         <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body="Apply to a role and every stage will be tracked here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
@@ -42,7 +42,7 @@ export default async function ApplicationsPage() {
                       <td className="font-medium text-slate-900"><Link href={`/dashboard/applications/${a.id}`} className="hover:underline">{a.job.title}</Link></td>
                       <td className="text-slate-600">{a.job.company.name}</td>
                       <td><Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' || a.status === 'WITHDRAWN' ? 'rose' : 'brand'}>{statusLabel(a.status, lang)}</Badge></td>
-                      <td className="text-slate-600">{nextInterview ? `Interview ${formatDate(nextInterview.scheduledAt)}` : '—'}</td>
+                      <td className="text-slate-600">{nextInterview ? `${t(lang, 'Interview', 'مقابلة')} ${formatDate(nextInterview.scheduledAt)}` : '—'}</td>
                       <td className="text-slate-500">{formatDate(a.updatedAt)}</td>
                     </tr>
                   );

@@ -5,7 +5,7 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { withdrawApplicationAction } from '@/app/actions/jobs';
 import { sendApplicationMessageAction } from '@/app/actions/messages';
-import { formatDateTime, STATUS_LABELS, timeAgo , statusLabel} from '@/lib/utils';
+import { formatDateTime, STATUS_LABELS, timeAgo , statusLabel, enumLabel} from '@/lib/utils';
 import { Alert, Badge, Card, SectionTitle } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -43,7 +43,7 @@ export default async function ApplicationDetailPage({ params, searchParams }: { 
               <div>
                 <h1 className="text-xl font-semibold text-slate-900">{application.job.title}</h1>
                 <p className="text-sm text-slate-600">{application.job.company.name} · {application.job.location}</p>
-                <p className="mt-1 text-xs text-slate-500">Applied {formatDateTime(application.createdAt)}</p>
+                <p className="mt-1 text-xs text-slate-500">{t(lang, 'Applied', 'اتقدّم')} {formatDateTime(application.createdAt)}</p>
               </div>
               <Badge tone={application.status === 'OFFER' || application.status === 'HIRED' ? 'mint' : application.status === 'REJECTED' || application.status === 'WITHDRAWN' ? 'rose' : 'brand'}>
                 {statusLabel(application.status, lang)}
@@ -110,7 +110,7 @@ export default async function ApplicationDetailPage({ params, searchParams }: { 
               {application.interviews.map((i) => (
                 <div key={i.id} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
                   <p className="flex items-center gap-1.5 font-medium text-slate-800"><CalendarClock size={14} /> {formatDateTime(i.scheduledAt)}</p>
-                  <p className="text-xs text-slate-500">{i.mode.toLowerCase()}{i.location ? ` · ${i.location}` : ''} · {i.status.toLowerCase()}</p>
+                  <p className="text-xs text-slate-500">{enumLabel(i.mode, lang)}{i.location ? ` · ${i.location}` : ''} · {statusLabel(i.status, lang)}</p>
                   {i.notes ? <p className="mt-1 text-xs text-slate-600">{i.notes}</p> : null}
                 </div>
               ))}

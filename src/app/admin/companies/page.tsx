@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { setCompanyVerificationAction } from '@/app/actions/admin';
-import { formatDate } from '@/lib/utils';
+import { formatDate , statusLabel} from '@/lib/utils';
 import { Alert, Badge, Card } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -33,7 +33,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                   </td>
                   <td className="text-xs text-slate-600">{c.members[0]?.user.email ?? '—'}</td>
                   <td>{c._count.jobs}</td>
-                  <td><Badge tone={c.verificationStatus === 'VERIFIED' ? 'mint' : c.verificationStatus === 'REJECTED' ? 'rose' : 'amber'}>{c.verificationStatus.toLowerCase()}</Badge></td>
+                  <td><Badge tone={c.verificationStatus === 'VERIFIED' ? 'mint' : c.verificationStatus === 'REJECTED' ? 'rose' : 'amber'}>{statusLabel(c.verificationStatus, lang)}</Badge></td>
                   <td className="text-slate-500">{formatDate(c.createdAt)}</td>
                   <td>
                     <div className="flex gap-1">

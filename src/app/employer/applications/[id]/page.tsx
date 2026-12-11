@@ -5,7 +5,7 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { scheduleInterviewAction, updateApplicationStageAction } from '@/app/actions/employer';
 import { sendApplicationMessageAction } from '@/app/actions/messages';
-import { formatDateTime, STATUS_LABELS, timeAgo , statusLabel} from '@/lib/utils';
+import { formatDateTime, STATUS_LABELS, timeAgo , statusLabel, enumLabel} from '@/lib/utils';
 import { Alert, Badge, Card, Field, SectionTitle } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -45,7 +45,7 @@ export default async function EmployerApplicationPage({ params, searchParams }: 
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h1 className="text-xl font-semibold text-slate-900">{application.user.name}</h1>
-                <p className="text-sm text-slate-600">{application.user.headline ?? 'Candidate'}</p>
+                <p className="text-sm text-slate-600">{application.user.headline ?? t(lang, 'Candidate', 'متقدم')}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1"><Mail size={12} /> {application.user.email}</span>
                   {application.user.phone ? <span className="inline-flex items-center gap-1"><Phone size={12} /> {application.user.phone}</span> : null}
@@ -159,7 +159,7 @@ export default async function EmployerApplicationPage({ params, searchParams }: 
                 {application.interviews.map((i) => (
                   <div key={i.id} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
                     <p className="font-medium text-slate-800">{formatDateTime(i.scheduledAt)}</p>
-                    <p className="text-xs text-slate-500">{i.mode.toLowerCase()}{i.location ? ` · ${i.location}` : ''} · {i.status.toLowerCase()}</p>
+                    <p className="text-xs text-slate-500">{enumLabel(i.mode, lang)}{i.location ? ` · ${i.location}` : ''} · {statusLabel(i.status, lang)}</p>
                   </div>
                 ))}
               </div>

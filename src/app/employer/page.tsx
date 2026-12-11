@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { Briefcase, Users, CalendarClock, Eye } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
-import { timeAgo, STATUS_LABELS , statusLabel} from '@/lib/utils';
+import { timeAgo, STATUS_LABELS , statusLabel, enumLabel} from '@/lib/utils';
 import { Alert, Badge, Card, EmptyState, SectionTitle, StatCard } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -78,7 +78,7 @@ export default async function EmployerHome({ searchParams }: { searchParams: Pro
               {interviews.map((i) => (
                 <div key={i.id} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
                   <p className="font-medium text-slate-800">{i.application.user.name} · {i.application.job.title}</p>
-                  <p className="text-xs text-slate-500">{i.scheduledAt.toLocaleString()} · {i.mode.toLowerCase()}</p>
+                  <p className="text-xs text-slate-500">{i.scheduledAt.toLocaleString()} · {enumLabel(i.mode, lang)}</p>
                 </div>
               ))}
             </div>

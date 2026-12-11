@@ -28,7 +28,7 @@ export default async function EmployerApplicationsPage({ searchParams }: { searc
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Applicants", "المتقدمين")}</h1>
-        <p className="mt-1 text-sm text-slate-600">{applications.length} application{applications.length === 1 ? '' : 's'}</p>
+        <p className="mt-1 text-sm text-slate-600">{t(lang, `${applications.length} applications`, `${applications.length} طلب`)}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Link href="/employer/applications" className={`btn-secondary btn-sm ${!params.status ? 'ring-1 ring-brand-400' : ''}`}>{t(lang, "All", "الكل")}</Link>

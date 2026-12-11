@@ -117,6 +117,20 @@ const STATUS_LABELS_AR: Record<string, string> = {
   UNVERIFIED: 'غير موثق', VERIFIED: 'موثق', REJECTED_COMPANY: 'مرفوض',
 };
 
+const ENUM_AR: Record<string, string> = {
+  FULL_TIME: 'دوام كامل', PART_TIME: 'دوام جزئي', CONTRACT: 'عقد', INTERNSHIP: 'تدريب',
+  TEMPORARY: 'مؤقت', FREELANCE: 'عمل حر', REMOTE: 'عن بعد', HYBRID: 'هجين', ONSITE: 'من المكتب',
+  JUNIOR: 'مبتدئ', MID: 'متوسط', SENIOR: 'خبير', LEAD: 'قائد فريق', ENTRY: 'مبتدئ',
+  COURSE: 'كورس', VIDEO: 'فيديو', BOOK: 'كتاب', ARTICLE: 'مقال', DOCS: 'توثيق', INTERACTIVE: 'تفاعلي',
+  MANUAL: 'مضاف يدويًا', ASSESSMENT: 'اختبار', CV: 'السيرة', PROFILE: 'البيانات',
+  BEGINNER: 'مبتدئ', INTERMEDIATE: 'متوسط', ADVANCED: 'متقدم',
+};
+
+export function enumLabel(value: string, lang: 'en' | 'ar' = 'en'): string {
+  if (lang === 'ar') return ENUM_AR[value] ?? value.replace(/_/g, ' ').toLowerCase();
+  return value.replace(/_/g, ' ').toLowerCase();
+}
+
 export function statusLabel(status: string, lang: 'en' | 'ar' = 'en'): string {
   const map = lang === 'ar' ? STATUS_LABELS_AR : STATUS_LABELS;
   return map[status] ?? status;

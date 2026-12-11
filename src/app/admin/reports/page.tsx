@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { resolveReportAction } from '@/app/actions/admin';
-import { formatDateTime } from '@/lib/utils';
+import { formatDateTime , statusLabel} from '@/lib/utils';
 import { Alert, Badge, Card } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -26,10 +26,10 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{r.targetType} · {r.reason}</p>
-                  <p className="text-xs text-slate-500">Target {r.targetId} · reported by {r.reporter.email} · {formatDateTime(r.createdAt)}</p>
+                  <p className="text-xs text-slate-500">{t(lang, 'Target', 'الهدف')} {r.targetId} · {t(lang, 'reported by', 'بلّغ عنه')} {r.reporter.email} · {formatDateTime(r.createdAt)}</p>
                   {r.details ? <p className="mt-1 text-sm text-slate-700">{r.details}</p> : null}
                 </div>
-                <Badge tone={r.status === 'OPEN' ? 'amber' : r.status === 'RESOLVED' ? 'mint' : 'slate'}>{r.status.toLowerCase()}</Badge>
+                <Badge tone={r.status === 'OPEN' ? 'amber' : r.status === 'RESOLVED' ? 'mint' : 'slate'}>{statusLabel(r.status, lang)}</Badge>
               </div>
               {r.status === 'OPEN' ? (
                 <div className="mt-3 flex flex-wrap items-end gap-2">
@@ -45,7 +45,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
                     <button className="btn-ghost btn-sm">{t(lang, "Dismiss", "تجاهل")}</button>
                   </form>
                 </div>
-              ) : r.resolution ? <p className="mt-2 text-xs text-slate-500">Resolution: {r.resolution}</p> : null}
+              ) : r.resolution ? <p className="mt-2 text-xs text-slate-500">{t(lang, 'Resolution:', 'الحل:')} {r.resolution}</p> : null}
             </Card>
           ))}
         </div>

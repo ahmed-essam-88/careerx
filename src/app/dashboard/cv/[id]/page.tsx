@@ -23,7 +23,7 @@ export default async function CvEditPage({ params }: { params: Promise<{ id: str
     <div className="space-y-4">
       <div className="no-print flex items-center justify-between">
         <Link href="/dashboard/cv" className="btn-ghost btn-sm"><ArrowLeft size={14} /> {t(lang, "All CVs", "كل السير")}</Link>
-        <p className="text-xs text-slate-500">{account.cvCount} of {account.plan.cvLimit} CVs used</p>
+        <p className="text-xs text-slate-500">{t(lang, `${account.cvCount} of ${account.plan.cvLimit} CVs used`, `${account.cvCount} من ${account.plan.cvLimit} سيرة مستخدمة`)}</p>
       </div>
       <CvBuilder
         initial={normaliseCv(JSON.parse(cv.dataJson))}

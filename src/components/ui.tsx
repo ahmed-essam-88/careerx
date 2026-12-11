@@ -108,7 +108,7 @@ export async function Pagination({ page, pages, basePath, query }: { page: numbe
   };
   return (
     <div className="mt-4 flex items-center justify-between text-sm">
-      <span className="text-slate-500">Page {page} of {pages}</span>
+      <span className="text-slate-500">{t(lang, `Page ${page} of ${pages}`, `صفحة ${page} من ${pages}`)}</span>
       <div className="flex gap-2">
         {page > 1 ? <Link className="btn-secondary btn-sm" href={href(page - 1)}>{t(lang, "Previous", "السابق")}</Link> : null}
         {page < pages ? <Link className="btn-secondary btn-sm" href={href(page + 1)}>{t(lang, "Next", "التالي")}</Link> : null}

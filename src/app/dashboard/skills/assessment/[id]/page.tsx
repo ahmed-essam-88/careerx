@@ -23,7 +23,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
       <Card className="card-pad">
         <h1 className="text-xl font-semibold text-slate-900">{assessment.title}</h1>
         <p className="mt-1 text-sm text-slate-600">{assessment.description}</p>
-        <p className="mt-1 text-xs text-slate-500">{questions.length} questions · pass mark {assessment.passScore}% · no time limit</p>
+        <p className="mt-1 text-xs text-slate-500">{t(lang, `${questions.length} questions · pass mark ${assessment.passScore}% · no time limit`, `${questions.length} سؤال · درجة النجاح ${assessment.passScore}% · بدون وقت`)}</p>
 
         <form action={submitAssessmentAction} className="mt-5 space-y-5">
           <input type="hidden" name="assessmentId" value={assessment.id} />

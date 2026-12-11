@@ -7,7 +7,7 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { getAccount } from '@/lib/account';
 import { readProfile, completeness } from '@/lib/profile';
-import { csvToList, formatDateTime, timeAgo, STATUS_LABELS , statusLabel} from '@/lib/utils';
+import { csvToList, formatDateTime, timeAgo, STATUS_LABELS , statusLabel, enumLabel} from '@/lib/utils';
 import { Alert, Badge, Card, EmptyState, SectionTitle, StatCard } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -64,7 +64,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Hello, {user.name.split(' ')[0]}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Hello,", "أهلاً،")} {user.name.split(' ')[0]}</h1>
           <p className="mt-1 text-sm text-slate-600">
             {account.plan.name} plan · {account.aiLeft} {t(lang, "assistant runs left this month", "محاولة مساعد متبقية هذا الشهر")}
             {user.openToWork ? ' · open to work' : ''}
@@ -180,7 +180,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <div key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
                 <div>
                   <p className="font-medium text-slate-800">{i.application.job.title}</p>
-                  <p className="text-xs text-slate-500">{i.application.job.company.name} · {i.mode.toLowerCase()}{i.location ? ` · ${i.location}` : ''}</p>
+                  <p className="text-xs text-slate-500">{i.application.job.company.name} · {enumLabel(i.mode, lang)}{i.location ? ` · ${i.location}` : ''}</p>
                 </div>
                 <span className="text-slate-700">{formatDateTime(i.scheduledAt)}</span>
               </div>

@@ -30,7 +30,7 @@ export default async function AdminJobsPage({ searchParams }: { searchParams: Pr
                 <tr key={j.id}>
                   <td>
                     <Link href={`/dashboard/jobs/${j.id}`} className="font-medium text-slate-900 hover:underline">{j.title}</Link>
-                    <p className="text-xs text-slate-500">{j.category} · {j.location}{j.remote ? ' · remote' : ''}</p>
+                    <p className="text-xs text-slate-500">{j.category} · {j.location}{j.remote ? t(lang, ' · remote', ' · عن بعد') : ''}</p>
                   </td>
                   <td className="text-slate-600">{j.company.name} {j.isSample ? <span className="badge-amber ml-1">{t(lang, "sample", "تجريبي")}</span> : null}</td>
                   <td><Badge tone={j.status === 'PUBLISHED' ? 'mint' : j.status === 'CLOSED' ? 'rose' : 'slate'}>{statusLabel(j.status, lang)}</Badge></td>
@@ -42,7 +42,7 @@ export default async function AdminJobsPage({ searchParams }: { searchParams: Pr
                         <form key={status} action={moderateJobAction}>
                           <input type="hidden" name="jobId" value={j.id} />
                           <input type="hidden" name="status" value={status} />
-                          <button className="btn-ghost btn-sm">{status === 'PUBLISHED' ? 'Publish' : 'Close'}</button>
+                          <button className="btn-ghost btn-sm">{status === 'PUBLISHED' ? t(lang, 'Publish', 'نشر') : t(lang, 'Close', 'قفل')}</button>
                         </form>
                       ))}
                     </div>

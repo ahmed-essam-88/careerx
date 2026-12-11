@@ -5,6 +5,7 @@ import { updateCompanyAction } from '@/app/actions/employer';
 import { Alert, Badge, Card, Field } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
+import { statusLabel } from '@/lib/utils';
 
 export const metadata = { title: 'Company profile' };
 
@@ -24,7 +25,7 @@ export default async function CompanyPage({ searchParams }: { searchParams: Prom
           <p className="mt-1 text-sm text-slate-600">{t(lang, "What candidates see on your job pages.", "اللي المتقدمين بيشوفوه في صفحات وظائفك.")}</p>
         </div>
         <Badge tone={c.verificationStatus === 'VERIFIED' ? 'mint' : c.verificationStatus === 'REJECTED' ? 'rose' : 'amber'}>
-          {c.verificationStatus.toLowerCase()}
+          {statusLabel(c.verificationStatus, lang)}
         </Badge>
       </div>
       {params.message ? <Alert tone="success">{params.message}</Alert> : null}

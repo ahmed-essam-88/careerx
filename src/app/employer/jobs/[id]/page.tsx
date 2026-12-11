@@ -28,7 +28,7 @@ export default async function EditJobPage({ params, searchParams }: { params: Pr
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-xl font-semibold text-slate-900">{job.title}</h1>
-          <p className="text-sm text-slate-600">{applications.length} applicant{applications.length === 1 ? '' : 's'} · {job.views} views</p>
+          <p className="text-sm text-slate-600">{t(lang, `${applications.length} applicants · ${job.views} views`, `${applications.length} متقدم · ${job.views} مشاهدة`)}</p>
         </div>
         <div className="flex gap-2">
           <Badge tone={job.status === 'PUBLISHED' ? 'mint' : job.status === 'CLOSED' ? 'rose' : 'slate'}>{statusLabel(job.status, lang)}</Badge>
@@ -48,7 +48,7 @@ export default async function EditJobPage({ params, searchParams }: { params: Pr
               <Link key={a.id} href={`/employer/applications/${a.id}`} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 hover:border-brand-300">
                 <div>
                   <p className="text-sm font-medium text-slate-800">{a.user.name}</p>
-                  <p className="text-xs text-slate-500">{a.user.headline ?? a.user.email} · applied {timeAgo(a.createdAt, lang)}</p>
+                  <p className="text-xs text-slate-500">{a.user.headline ?? a.user.email} · {t(lang, 'applied', 'قدّم')} {timeAgo(a.createdAt, lang)}</p>
                 </div>
                 <Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' ? 'rose' : 'brand'}>{statusLabel(a.status, lang)}</Badge>
               </Link>

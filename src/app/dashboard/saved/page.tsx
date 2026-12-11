@@ -23,7 +23,7 @@ export default async function SavedJobsPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Saved jobs", "الوظائف المحفوظة")}</h1>
-        <p className="mt-1 text-sm text-slate-600">{saved.length} role{saved.length === 1 ? '' : 's'} on your shortlist</p>
+        <p className="mt-1 text-sm text-slate-600">{t(lang, `${saved.length} roles on your shortlist`, `${saved.length} وظيفة في قائمتك`)}</p>
       </div>
       {saved.length === 0 ? (
         <EmptyState title={t(lang, "Nothing saved yet", "مفيش حاجة محفوظة لسه")} body="Save a role from the job search to keep it here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Find jobs", "دوّر على وظائف")}</Link>} />
@@ -36,7 +36,7 @@ export default async function SavedJobsPage() {
                   <Link href={`/dashboard/jobs/${job.id}`} className="text-base font-semibold text-slate-900 hover:text-brand-700">{job.title}</Link>
                   <p className="text-sm text-slate-600">{job.company.name}</p>
                   <p className="mt-1 flex items-center gap-3 text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1"><MapPin size={12} /> {job.location}{job.remote ? ' · remote' : ''}</span>
+                    <span className="inline-flex items-center gap-1"><MapPin size={12} /> {job.location}{job.remote ? t(lang, ' · remote', ' · عن بعد') : ''}</span>
                     <span>{statusLabel(job.status, lang)} · {t(lang, "posted", "نُشر")} {formatDate(job.createdAt)}</span>
                   </p>
                 </div>

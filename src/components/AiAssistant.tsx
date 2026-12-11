@@ -134,8 +134,8 @@ export function AiAssistant({
         {output ? (
           <div className="card card-pad">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs text-slate-500">{meta ? `${meta.provider} · ${meta.model}` : 'Model'}</p>
-              <button onClick={copy} className="btn-secondary btn-sm">{copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}</button>
+              <p className="text-xs text-slate-500">{meta ? `${meta.provider} · ${meta.model}` : t(lang, 'Model', 'الموديل')}</p>
+              <button onClick={copy} className="btn-secondary btn-sm">{copied ? <Check size={13} /> : <Copy size={13} />} {copied ? t(lang, 'Copied', 'اتنسخ') : t(lang, 'Copy', 'نسخ')}</button>
             </div>
             <Markdown text={output} />
             <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">

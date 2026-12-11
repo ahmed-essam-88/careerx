@@ -35,7 +35,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
         <Card className="card-pad">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Current plan", "الخطة الحالية")}</p>
           <p className="mt-2 text-xl font-semibold text-slate-900">{account.plan.name}</p>
-          <p className="mt-1 text-xs text-slate-500">{account.plan.priceCents === 0 ? 'Free' : `${formatMoney(account.plan.priceCents, account.plan.currency)} / month`}</p>
+          <p className="mt-1 text-xs text-slate-500">{account.plan.priceCents === 0 ? t(lang, 'Free', 'مجاني') : `${formatMoney(account.plan.priceCents, account.plan.currency)} ${t(lang, '/ month', '/ شهر')}`}</p>
         </Card>
         <Card className="card-pad">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Assistant runs this month", "محاولات المساعد هذا الشهر")}</p>
@@ -58,14 +58,14 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
               <h3 className="text-base font-semibold text-slate-900">{plan.name}</h3>
               {plan.code === account.planCode ? <Badge tone="mint">{t(lang, "Current", "الحالي")}</Badge> : null}
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">{plan.priceCents === 0 ? 'Free' : formatMoney(plan.priceCents, plan.currency)}</p>
+            <p className="mt-2 text-2xl font-semibold text-slate-900">{plan.priceCents === 0 ? t(lang, 'Free', 'مجاني') : formatMoney(plan.priceCents, plan.currency)}</p>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
               {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={14} className="mt-0.5 text-mint-600" /> {f}</li>)}
             </ul>
             {plan.code !== account.planCode && plan.priceCents > 0 ? (
               <form action={createOrderAction} className="mt-4">
                 <input type="hidden" name="planCode" value={plan.code} />
-                <button className="btn-primary w-full"><Wallet size={15} /> Choose {plan.name}</button>
+                <button className="btn-primary w-full"><Wallet size={15} /> {t(lang, 'Choose', 'اختار')} {plan.name}</button>
               </form>
             ) : null}
             {plan.code !== account.planCode && plan.priceCents === 0 ? (
@@ -85,7 +85,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
             <div><dt className="text-xs text-slate-500">{t(lang, "IBAN", "IBAN")}</dt><dd className="text-slate-800">{settings['payments.iban'] || '—'}</dd></div>
           </dl>
         ) : (
-          <Alert tone="warn">The administrator has not published bank details yet. Contact {settings['site.supportEmail']} to pay.</Alert>
+          <Alert tone="warn">{t(lang, 'The administrator has not published bank details yet. Contact', 'الإدارة لسه منزلتش بيانات البنك. كلّم')} {settings['site.supportEmail']} {t(lang, 'to pay.', 'عشان تدفع.')}</Alert>
         )}
         <p className="mt-3 text-xs text-slate-500">{settings['payments.instructions']}</p>
       </Card>

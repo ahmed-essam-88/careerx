@@ -92,7 +92,7 @@ export default async function LandingPage() {
                   <div key={role} className="flex items-center justify-between rounded-lg border border-white/10 bg-ink-soft px-3 py-2.5">
                     <div>
                       <p className="text-sm font-medium text-white">{role}</p>
-                      <p className="text-xs text-slate-400">{company} · sample</p>
+                      <p className="text-xs text-slate-400">{company} · {t(lang, 'sample', 'تجريبي')}</p>
                     </div>
                     <span className={`rounded-full px-2 py-0.5 text-[11px] ${tone}`}>{stage}</span>
                   </div>
@@ -154,7 +154,7 @@ export default async function LandingPage() {
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
                 {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {f}</li>)}
               </ul>
-              <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>Start {plan.name}</Link>
+              <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>{t(lang, 'Start', 'ابدأ')} {plan.name}</Link>
             </div>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default async function LandingPage() {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 sm:px-6">
-          <p>© {new Date().getFullYear()} CAREERX. Demo companies and jobs are labelled as sample data.</p>
+          <p>© {new Date().getFullYear()} CAREERX. {t(lang, 'Demo companies and jobs are labelled as sample data.', 'الشركات والوظائف التجريبية معلّمة كبيانات تجريبية.')}</p>
           <div className="flex gap-4">
             <Link href="/login" className="hover:text-slate-800">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
             <Link href="/register" className="hover:text-slate-800">{t(lang, "Create account", "إنشاء حساب")}</Link>

@@ -23,7 +23,7 @@ export default async function CvListPage({ searchParams }: { searchParams: Promi
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "CV builder", "محرر السيرة")}</h1>
-          <p className="mt-1 text-sm text-slate-600">Multiple versions, live preview, PDF export. {account.cvLeft} of {account.plan.cvLimit} slots left.</p>
+          <p className="mt-1 text-sm text-slate-600">{t(lang, `Multiple versions, live preview, PDF export. ${account.cvLeft} of ${account.plan.cvLimit} slots left.`, `نسخ متعددة ومعاينة فورية وتصدير PDF. فاضل ${account.cvLeft} من ${account.plan.cvLimit} مكان.`)}</p>
         </div>
         <form action={createCvFromProfileAction} className="flex flex-wrap items-end gap-2">
           <label className="block">
@@ -57,7 +57,7 @@ export default async function CvListPage({ searchParams }: { searchParams: Promi
                 {cv.isDefault ? <Badge tone="mint"><Star size={11} /> {t(lang, "Default", "افتراضي")}</Badge> : <Badge>{cv.template}</Badge>}
               </div>
               <h3 className="mt-3 text-sm font-semibold text-slate-900">{cv.title}</h3>
-              <p className="mt-0.5 text-xs text-slate-500">Updated {formatDateTime(cv.updatedAt)}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{t(lang, 'Updated', 'آخر تحديث')} {formatDateTime(cv.updatedAt)}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={`/dashboard/cv/${cv.id}`} className="btn-primary btn-sm">{t(lang, "Edit", "تعديل")}</Link>
                 <Link href={`/dashboard/cv/${cv.id}/print`} className="btn-secondary btn-sm"><Download size={13} /> {t(lang, "PDF", "PDF")}</Link>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { setUserRoleAction, setUserStatusAction } from '@/app/actions/admin';
-import { formatDate } from '@/lib/utils';
+import { formatDate , statusLabel} from '@/lib/utils';
 import { Alert, Badge, Card } from '@/components/ui';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -23,7 +23,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Users", "المستخدمين")}</h1>
-          <p className="mt-1 text-sm text-slate-600">{users.length} shown</p>
+          <p className="mt-1 text-sm text-slate-600">{t(lang, `${users.length} shown`, `${users.length} معروض`)}</p>
         </div>
         <form className="flex gap-2"><input name="q" defaultValue={params.q ?? ''} className="input" placeholder={t(lang, "Search name or email", "ابحث بالاسم أو الإيميل")} /><button className="btn-secondary">{t(lang, "Search", "بحث")}</button></form>
       </div>
@@ -51,14 +51,14 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
                     </form>
                   </td>
                   <td className="text-slate-600">{u.subscription?.planCode ?? 'FREE'}</td>
-                  <td><Badge tone={u.status === 'ACTIVE' ? 'mint' : 'rose'}>{u.status.toLowerCase()}</Badge></td>
-                  <td className="text-xs text-slate-500">{u._count.applications} applications · {u._count.cvs} CVs</td>
+                  <td><Badge tone={u.status === 'ACTIVE' ? 'mint' : 'rose'}>{statusLabel(u.status, lang)}</Badge></td>
+                  <td className="text-xs text-slate-500">{t(lang, `${u._count.applications} applications · ${u._count.cvs} CVs`, `${u._count.applications} طلب · ${u._count.cvs} سيرة`)}</td>
                   <td className="text-slate-500">{formatDate(u.createdAt)}</td>
                   <td>
                     <form action={setUserStatusAction}>
                       <input type="hidden" name="userId" value={u.id} />
                       <input type="hidden" name="status" value={u.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE'} />
-                      <button className="btn-ghost btn-sm">{u.status === 'ACTIVE' ? 'Suspend' : 'Restore'}</button>
+                      <button className="btn-ghost btn-sm">{u.status === 'ACTIVE' ? t(lang, 'Suspend', 'إيقاف') : t(lang, 'Restore', 'إرجاع')}</button>
                     </form>
                   </td>
                 </tr>

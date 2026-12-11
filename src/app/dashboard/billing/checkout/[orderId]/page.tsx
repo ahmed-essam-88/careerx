@@ -30,7 +30,7 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-xl font-semibold text-slate-900">{t(lang, "Bank transfer", "تحويل بنكي")}</h1>
-            <p className="mt-1 text-sm text-slate-600">Invoice {order.invoiceNo}</p>
+            <p className="mt-1 text-sm text-slate-600">{t(lang, 'Invoice', 'الفاتورة')} {order.invoiceNo}</p>
           </div>
           <Badge tone={order.status === 'PAID' ? 'mint' : order.status === 'AWAITING_VERIFICATION' ? 'amber' : 'slate'}>{statusLabel(order.status, lang)}</Badge>
         </div>
@@ -38,8 +38,8 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
         <dl className="mt-4 grid gap-3 rounded-lg bg-slate-50 p-4 text-sm sm:grid-cols-2">
           <div><dt className="text-xs text-slate-500">{t(lang, "Plan", "الخطة")}</dt><dd className="font-medium text-slate-900">{order.planCode}</dd></div>
           <div><dt className="text-xs text-slate-500">{t(lang, "Amount", "المبلغ")}</dt><dd className="font-medium text-slate-900">{formatMoney(order.amountCents, order.currency)}</dd></div>
-          <div><dt className="text-xs text-slate-500">{t(lang, "Bank", "البنك")}</dt><dd>{settings['payments.bankName'] || 'Not configured'}</dd></div>
-          <div><dt className="text-xs text-slate-500">{t(lang, "Account name", "اسم الحساب")}</dt><dd>{settings['payments.accountName'] || 'Not configured'}</dd></div>
+          <div><dt className="text-xs text-slate-500">{t(lang, "Bank", "البنك")}</dt><dd>{settings['payments.bankName'] || t(lang, 'Not configured', 'مش مضبوط')}</dd></div>
+          <div><dt className="text-xs text-slate-500">{t(lang, "Account name", "اسم الحساب")}</dt><dd>{settings['payments.accountName'] || t(lang, 'Not configured', 'مش مضبوط')}</dd></div>
           <div><dt className="text-xs text-slate-500">{t(lang, "Account number", "رقم الحساب")}</dt><dd>{settings['payments.accountNumber'] || '—'}</dd></div>
           <div><dt className="text-xs text-slate-500">{t(lang, "IBAN", "IBAN")}</dt><dd>{settings['payments.iban'] || '—'}</dd></div>
         </dl>

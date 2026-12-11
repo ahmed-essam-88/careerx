@@ -1,6 +1,7 @@
 import type { Job } from '@prisma/client';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
+import { enumLabel } from '@/lib/utils';
 
 export async function JobForm({ action, job, submitLabel }: { action: (formData: FormData) => Promise<void>; job?: Job; submitLabel: string }) {
   const lang = await getLang();
@@ -22,13 +23,13 @@ export async function JobForm({ action, job, submitLabel }: { action: (formData:
       <div>
         <label className="label" htmlFor="employmentType">{t(lang, "Employment type", "نوع التوظيف")}</label>
         <select id="employmentType" name="employmentType" className="select" defaultValue={job?.employmentType ?? 'FULL_TIME'}>
-          {['FULL_TIME', 'PART_TIME', 'INTERNSHIP', 'CONTRACT', 'FREELANCE'].map((t) => <option key={t} value={t}>{t.replace('_', ' ').toLowerCase()}</option>)}
+          {['FULL_TIME', 'PART_TIME', 'INTERNSHIP', 'CONTRACT', 'FREELANCE'].map((t) => <option key={t} value={t}>{enumLabel(t, lang)}</option>)}
         </select>
       </div>
       <div>
         <label className="label" htmlFor="experienceLevel">{t(lang, "Experience level", "مستوى الخبرة")}</label>
         <select id="experienceLevel" name="experienceLevel" className="select" defaultValue={job?.experienceLevel ?? 'ENTRY'}>
-          {['INTERN', 'ENTRY', 'MID', 'SENIOR', 'LEAD'].map((l) => <option key={l} value={l}>{l.toLowerCase()}</option>)}
+          {['INTERN', 'ENTRY', 'MID', 'SENIOR', 'LEAD'].map((l) => <option key={l} value={l}>{enumLabel(l.toUpperCase(), lang)}</option>)}
         </select>
       </div>
       <div>
