@@ -141,6 +141,13 @@ const FEATURE_AR: Record<string, string> = {
   'Employer listing credits': 'أرصدة إعلانات وظائف',
 };
 
+const PLAN_NAME_AR: Record<string, string> = { Starter: 'ستارتر', Premium: 'بريميوم' };
+
+/** Plan display name, kept as a name but shown in the active script. */
+export function planName(name: string, lang: 'en' | 'ar' = 'en'): string {
+  return lang === 'ar' ? PLAN_NAME_AR[name] ?? name : name;
+}
+
 /** Plan feature text stored in the database, shown in the active language. */
 export function planFeature(feature: string, lang: 'en' | 'ar' = 'en'): string {
   if (lang !== 'ar') return feature;

@@ -4,7 +4,7 @@ import {
   Bot, BarChart3, Building2, Users, Lock, Server,
 } from 'lucide-react';
 import { getPlans } from '@/lib/account';
-import { planFeature, formatMoney } from '@/lib/utils';
+import { planFeature, planName, formatMoney } from '@/lib/utils';
 import { getSessionUser } from '@/lib/auth';
 import { getLang } from "@/lib/lang-server";
 import { t } from "@/lib/i18n";
@@ -144,7 +144,7 @@ export default async function LandingPage() {
           {plans.map((plan) => (
             <div key={plan.code} className={`card card-pad ${plan.code === 'PREMIUM' ? 'ring-2 ring-brand-500' : ''}`}>
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-semibold text-slate-900">{plan.name}</h3>
+                <h3 className="text-base font-semibold text-slate-900">{planName(plan.name, lang)}</h3>
                 {plan.code === 'PREMIUM' ? <span className="badge-brand">{t(lang, "Most popular", "الأكثر استخدامًا")}</span> : null}
               </div>
               <p className="mt-3 text-3xl font-semibold text-slate-900">
@@ -154,7 +154,7 @@ export default async function LandingPage() {
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
                 {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {planFeature(f, lang)}</li>)}
               </ul>
-              <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>{t(lang, 'Start', 'ابدأ')} {plan.name}</Link>
+              <Link href="/register" className={`mt-6 w-full ${plan.code === 'PREMIUM' ? 'btn-primary' : 'btn-secondary'}`}>{t(lang, 'Start', 'ابدأ')} {planName(plan.name, lang)}</Link>
             </div>
           ))}
         </div>
@@ -166,13 +166,13 @@ export default async function LandingPage() {
             <h2 className="text-2xl font-semibold">{t(lang, "Free to run, open to own", "مجاني في التشغيل ومفتوح للامتلاك")}</h2>
             <p className="mt-2 max-w-xl text-sm text-slate-300">{t(lang, "CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and a free shared model service for the assistant. There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.", "CAREERX شغّال على Next.js وPostgreSQL أو SQLite، بمصادقة مستضافة بنفسك وخدمة موديل مشتركة مجانية للمساعد. مفيش APIs مدفوعة ولا Firebase ولا خدمات بتحفظ كروت. كل اعتمادية ورخصتها وحدودها مكتوبة في FREE_SERVICES.md، وLOCAL_SETUP.md بيشغّلك أوفلاين.")}</p>
             <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
-              {['No paid APIs', 'No card required', 'Self-hosted auth', 'Owner-controlled payments', 'Full source'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1"><Lock size={12} /> {t}</span>
+              {[["No paid APIs","بدون APIs مدفوعة"],["No card required","بدون كارت"],["Self-hosted auth","مصادقة مستضافة"],["Owner-controlled payments","مدفوعات بيد المالك"],["Full source","الكود كامل"]].map(([en, ar]) => (
+                <span key={en} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1"><Lock size={12} /> {lang === 'ar' ? ar : en}</span>
               ))}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            {[['Users', Users], ['Analytics', BarChart3], ['Server', Server], ['Security', ShieldCheck]].map(([label, Icon]) => {
+            {[[t(lang,'Users','المستخدمون'), Users], [t(lang,'Analytics','التحليلات'), BarChart3], [t(lang,'Server','السيرفر'), Server], [t(lang,'Security','الأمان'), ShieldCheck]].map(([label, Icon]) => {
               const I = Icon as typeof Users;
               return (
                 <div key={label as string} className="rounded-lg border border-white/10 bg-white/[0.04] p-3">
