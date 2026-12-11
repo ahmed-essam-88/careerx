@@ -2,13 +2,16 @@ import Link from 'next/link';
 import { Bookmark, MapPin } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
-import { formatDate, STATUS_LABELS } from '@/lib/utils';
+import { formatDate, STATUS_LABELS , statusLabel} from '@/lib/utils';
 import { toggleSaveJobAction } from '@/app/actions/jobs';
 import { Badge, Card, EmptyState } from '@/components/ui';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Saved jobs' };
 
 export default async function SavedJobsPage() {
+  const lang = await getLang();
   const user = await requireUser();
   const saved = await prisma.savedJob.findMany({
     where: { userId: user.id },
@@ -19,11 +22,11 @@ export default async function SavedJobsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Saved jobs</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Saved jobs", "الوظائف المحفوظة")}</h1>
         <p className="mt-1 text-sm text-slate-600">{saved.length} role{saved.length === 1 ? '' : 's'} on your shortlist</p>
       </div>
       {saved.length === 0 ? (
-        <EmptyState title="Nothing saved yet" body="Save a role from the job search to keep it here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">Find jobs</Link>} />
+        <EmptyState title={t(lang, "Nothing saved yet", "مفيش حاجة محفوظة لسه")} body="Save a role from the job search to keep it here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Find jobs", "دوّر على وظائف")}</Link>} />
       ) : (
         <div className="space-y-3">
           {saved.map(({ job }) => (
@@ -34,17 +37,17 @@ export default async function SavedJobsPage() {
                   <p className="text-sm text-slate-600">{job.company.name}</p>
                   <p className="mt-1 flex items-center gap-3 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1"><MapPin size={12} /> {job.location}{job.remote ? ' · remote' : ''}</span>
-                    <span>{STATUS_LABELS[job.status] ?? job.status} · posted {formatDate(job.createdAt)}</span>
+                    <span>{statusLabel(job.status, lang)} · {t(lang, "posted", "نُشر")} {formatDate(job.createdAt)}</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {job.isSample ? <Badge tone="amber">sample</Badge> : null}
+                  {job.isSample ? <Badge tone="amber">{t(lang, "sample", "تجريبي")}</Badge> : null}
                   <form action={toggleSaveJobAction}>
                     <input type="hidden" name="jobId" value={job.id} />
-                    <input type="hidden" name="back" value="/dashboard/saved" />
-                    <button className="btn-ghost btn-sm text-slate-500"><Bookmark size={13} fill="currentColor" /> Remove</button>
+                    <input type="hidden" name={t(lang, "back", "رجوع")} value="/dashboard/saved" />
+                    <button className="btn-ghost btn-sm text-slate-500"><Bookmark size={13} fill="currentColor" /> {t(lang, "Remove", "إزالة")}</button>
                   </form>
-                  <Link href={`/dashboard/jobs/${job.id}`} className="btn-primary btn-sm">Open</Link>
+                  <Link href={`/dashboard/jobs/${job.id}`} className="btn-primary btn-sm">{t(lang, "Open", "مفتوح")}</Link>
                 </div>
               </div>
             </Card>

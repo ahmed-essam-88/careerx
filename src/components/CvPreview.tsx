@@ -1,4 +1,8 @@
+"use client";
+
 import type { CvData } from '@/lib/cv';
+import { useLang } from "@/lib/useLang";
+import { t } from "@/lib/i18n";
 
 function Section({ title, accent, children, serif }: { title: string; accent: string; children: React.ReactNode; serif?: boolean }) {
   return (
@@ -15,6 +19,7 @@ function Section({ title, accent, children, serif }: { title: string; accent: st
 }
 
 export function CvPreview({ data, template, accent }: { data: CvData; template: string; accent: string }) {
+  const lang = useLang();
   const serif = template === 'classic';
   const compact = template === 'compact';
   const base = serif ? 'font-serif' : 'font-sans';
@@ -35,13 +40,13 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
       </header>
 
       {data.summary ? (
-        <Section title="Summary" accent={accent} serif={serif}>
+        <Section title={t(lang, "Summary", "الملخص")} accent={accent} serif={serif}>
           <p className="text-slate-700">{data.summary}</p>
         </Section>
       ) : null}
 
       {data.experience.length ? (
-        <Section title="Experience" accent={accent} serif={serif}>
+        <Section title={t(lang, "Experience", "الخبرة")} accent={accent} serif={serif}>
           <div className={compact ? 'space-y-2' : 'space-y-3'}>
             {data.experience.map((exp, i) => (
               <div key={i}>
@@ -62,7 +67,7 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
       ) : null}
 
       {data.projects.length ? (
-        <Section title="Projects" accent={accent} serif={serif}>
+        <Section title={t(lang, "Projects", "المشاريع")} accent={accent} serif={serif}>
           <div className="space-y-2">
             {data.projects.map((p, i) => (
               <div key={i}>
@@ -75,7 +80,7 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
       ) : null}
 
       {data.education.length ? (
-        <Section title="Education" accent={accent} serif={serif}>
+        <Section title={t(lang, "Education", "التعليم")} accent={accent} serif={serif}>
           <div className="space-y-1.5">
             {data.education.map((e, i) => (
               <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -92,14 +97,14 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
       ) : null}
 
       {data.skills.length ? (
-        <Section title="Skills" accent={accent} serif={serif}>
+        <Section title={t(lang, "Skills", "المهارات")} accent={accent} serif={serif}>
           <p className="text-slate-700">{data.skills.join(' · ')}</p>
         </Section>
       ) : null}
 
       <div className={compact ? 'grid grid-cols-2 gap-4' : ''}>
         {data.certificates.length ? (
-          <Section title="Certificates" accent={accent} serif={serif}>
+          <Section title={t(lang, "Certificates", "الشهادات")} accent={accent} serif={serif}>
             <ul className="space-y-0.5 text-slate-700">
               {data.certificates.map((c, i) => <li key={i}>{c.name}{c.issuer ? ` — ${c.issuer}` : ''}{c.year ? ` (${c.year})` : ''}</li>)}
             </ul>
@@ -107,14 +112,14 @@ export function CvPreview({ data, template, accent }: { data: CvData; template: 
         ) : null}
 
         {data.languages.length ? (
-          <Section title="Languages" accent={accent} serif={serif}>
+          <Section title={t(lang, "Languages", "اللغات")} accent={accent} serif={serif}>
             <p className="text-slate-700">{data.languages.map((l) => `${l.name} (${l.level})`).join(' · ')}</p>
           </Section>
         ) : null}
       </div>
 
       {data.interests.length ? (
-        <Section title="Interests" accent={accent} serif={serif}>
+        <Section title={t(lang, "Interests", "الاهتمامات")} accent={accent} serif={serif}>
           <p className="text-slate-700">{data.interests.join(' · ')}</p>
         </Section>
       ) : null}

@@ -5,10 +5,13 @@ import { requireUser } from '@/lib/auth';
 import { timeAgo } from '@/lib/utils';
 import { Card, EmptyState } from '@/components/ui';
 import { markAllReadAction } from '@/app/actions/notifications';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Notifications' };
 
 export default async function NotificationsPage() {
+  const lang = await getLang();
   const user = await requireUser();
   const notifications = await prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 50 });
 
@@ -16,13 +19,13 @@ export default async function NotificationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Notifications</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Notifications", "التنبيهات")}</h1>
           <p className="mt-1 text-sm text-slate-600">{notifications.filter((n) => !n.readAt).length} unread</p>
         </div>
-        <form action={markAllReadAction}><button className="btn-secondary btn-sm">Mark all as read</button></form>
+        <form action={markAllReadAction}><button className="btn-secondary btn-sm">{t(lang, "Mark all as read", "علّم الكل كمقروء")}</button></form>
       </div>
       {notifications.length === 0 ? (
-        <EmptyState title="Nothing yet" body="Application updates, interview invitations and messages appear here." />
+        <EmptyState title={t(lang, "Nothing yet", "مفيش حاجة لسه")} body="Application updates, interview invitations and messages appear here." />
       ) : (
         <Card className="divide-y divide-slate-100">
           {notifications.map((n) => (
@@ -31,7 +34,7 @@ export default async function NotificationsPage() {
               <div className="min-w-0">
                 <p className="text-sm font-medium text-slate-900">{n.href ? <Link href={n.href} className="hover:underline">{n.title}</Link> : n.title}</p>
                 {n.body ? <p className="text-sm text-slate-600">{n.body}</p> : null}
-                <p className="mt-0.5 text-xs text-slate-400">{timeAgo(n.createdAt)}</p>
+                <p className="mt-0.5 text-xs text-slate-400">{timeAgo(n.createdAt, lang)}</p>
               </div>
             </div>
           ))}

@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
+export async function Card({ children, className }: { children: ReactNode; className?: string }) {
+  const lang = await getLang();
   return <div className={cn('card', className)}>{children}</div>;
 }
 
-export function SectionTitle({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+export async function SectionTitle({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
@@ -18,7 +21,7 @@ export function SectionTitle({ title, subtitle, action }: { title: string; subti
   );
 }
 
-export function StatCard({
+export async function StatCard({
   label, value, hint, icon, tone = 'brand',
 }: { label: string; value: ReactNode; hint?: string; icon?: ReactNode; tone?: 'brand' | 'mint' | 'amber' | 'violet' }) {
   const tones: Record<string, string> = {
@@ -41,7 +44,7 @@ export function StatCard({
   );
 }
 
-export function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate' | 'brand' | 'mint' | 'amber' | 'rose' | 'violet' }) {
+export async function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate' | 'brand' | 'mint' | 'amber' | 'rose' | 'violet' }) {
   const map = {
     slate: 'badge-slate', brand: 'badge-brand', mint: 'badge-mint',
     amber: 'badge-amber', rose: 'badge-rose', violet: 'badge-violet',
@@ -49,7 +52,7 @@ export function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?
   return <span className={map[tone]}>{children}</span>;
 }
 
-export function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
+export async function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center justify-center px-6 py-12 text-center">
       <p className="text-sm font-semibold text-slate-800">{title}</p>
@@ -59,7 +62,7 @@ export function EmptyState({ title, body, action }: { title: string; body?: stri
   );
 }
 
-export function Alert({ tone = 'info', title, children }: { tone?: 'info' | 'success' | 'warn' | 'error'; title?: string; children?: ReactNode }) {
+export async function Alert({ tone = 'info', title, children }: { tone?: 'info' | 'success' | 'warn' | 'error'; title?: string; children?: ReactNode }) {
   const tones = {
     info: 'border-brand-200 bg-brand-50 text-brand-900',
     success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
@@ -74,7 +77,7 @@ export function Alert({ tone = 'info', title, children }: { tone?: 'info' | 'suc
   );
 }
 
-export function Field({ label, htmlFor, hint, children }: { label: string; htmlFor?: string; hint?: string; children: ReactNode }) {
+export async function Field({ label, htmlFor, hint, children }: { label: string; htmlFor?: string; hint?: string; children: ReactNode }) {
   return (
     <div>
       <label className="label" htmlFor={htmlFor}>{label}</label>
@@ -84,16 +87,18 @@ export function Field({ label, htmlFor, hint, children }: { label: string; htmlF
   );
 }
 
-export function SampleDataNotice({ compact = false }: { compact?: boolean }) {
+export async function SampleDataNotice({ compact = false }: { compact?: boolean }) {
+  const lang = await getLang();
   return (
     <div className={cn('flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900', compact ? '' : 'mb-4')}>
-      <span className="mt-0.5 font-semibold">Sample data</span>
-      <span>Companies, jobs and applications marked “sample” are demo content seeded for evaluation. They are not real vacancies.</span>
+      <span className="mt-0.5 font-semibold">{t(lang, "Sample data", "بيانات تجريبية")}</span>
+      <span>{t(lang, "Companies, jobs and applications marked “sample” are demo content seeded for evaluation. They are not real vacancies.", "الشركات والوظائف والطلبات المعلّمة بـ«تجريبي» محتوى ديمو اتحط للتقييم، ومش وظائف حقيقية.")}</span>
     </div>
   );
 }
 
-export function Pagination({ page, pages, basePath, query }: { page: number; pages: number; basePath: string; query?: Record<string, string | undefined> }) {
+export async function Pagination({ page, pages, basePath, query }: { page: number; pages: number; basePath: string; query?: Record<string, string | undefined> }) {
+  const lang = await getLang();
   if (pages <= 1) return null;
   const href = (p: number) => {
     const params = new URLSearchParams();
@@ -105,14 +110,14 @@ export function Pagination({ page, pages, basePath, query }: { page: number; pag
     <div className="mt-4 flex items-center justify-between text-sm">
       <span className="text-slate-500">Page {page} of {pages}</span>
       <div className="flex gap-2">
-        {page > 1 ? <Link className="btn-secondary btn-sm" href={href(page - 1)}>Previous</Link> : null}
-        {page < pages ? <Link className="btn-secondary btn-sm" href={href(page + 1)}>Next</Link> : null}
+        {page > 1 ? <Link className="btn-secondary btn-sm" href={href(page - 1)}>{t(lang, "Previous", "السابق")}</Link> : null}
+        {page < pages ? <Link className="btn-secondary btn-sm" href={href(page + 1)}>{t(lang, "Next", "التالي")}</Link> : null}
       </div>
     </div>
   );
 }
 
-export function Avatar({ name, color = '#365df5', size = 40 }: { name: string; color?: string; size?: number }) {
+export async function Avatar({ name, color = '#365df5', size = 40 }: { name: string; color?: string; size?: number }) {
   const letters = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
   return (
     <span

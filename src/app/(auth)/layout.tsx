@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
+import { LangToggle } from '@/components/LangToggle';
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden flex-col justify-between bg-ink p-10 text-white lg:flex">
@@ -11,17 +15,18 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <span className="text-sm font-bold tracking-wide">CAREERX</span>
         </Link>
         <div className="relative max-w-md">
-          <h2 className="text-3xl font-semibold leading-snug">The career platform that keeps your whole search in one place.</h2>
+          <h2 className="text-3xl font-semibold leading-snug">{t(lang, "The career platform that keeps your whole search in one place.", "المنصة اللي بتجمع كل رحلة بحثك عن شغل في مكان واحد.")}</h2>
           <ul className="mt-6 space-y-3 text-sm text-slate-300">
-            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> AI feedback grounded in your real profile</li>
-            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> CV builder with live preview and PDF export</li>
-            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> Job tracking from application to offer</li>
+            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> {t(lang, "AI feedback grounded in your real profile", "ملاحظات مبنية على بياناتك الحقيقية")}</li>
+            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> {t(lang, "CV builder with live preview and PDF export", "محرر سيرة بمعاينة فورية وتصدير PDF")}</li>
+            <li className="flex gap-2"><Sparkles size={16} className="mt-0.5 text-mint-400" /> {t(lang, "Job tracking from application to offer", "متابعة الوظيفة من التقديم للعرض")}</li>
           </ul>
         </div>
-        <p className="relative text-xs text-slate-500">Free and open source. No paid APIs, no card required.</p>
+        <p className="relative text-xs text-slate-500">{t(lang, "Free and open source. No paid APIs, no card required.", "مجاني ومفتوح المصدر، بدون APIs مدفوعة وبدون كارت.")}</p>
       </div>
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-md">{children}</div>
+        <div className="w-full max-w-md"><div className="flex justify-end p-4 lg:hidden"><LangToggle lang={lang} /></div>
+      {children}</div>
       </div>
     </div>
   );

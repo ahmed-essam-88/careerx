@@ -55,18 +55,26 @@ export function formatDateTime(value: Date | string | null | undefined): string 
   }).format(d);
 }
 
-export function timeAgo(value: Date | string): string {
+export function timeAgo(value: Date | string, lang: 'en' | 'ar' = 'en'): string {
   const d = typeof value === 'string' ? new Date(value) : value;
   const diff = Date.now() - d.getTime();
   const mins = Math.round(diff / 60000);
+  const hours = Math.round(mins / 60);
+  const days = Math.round(hours / 24);
+  if (lang === 'ar') {
+    if (mins < 1) return 'الآن';
+    if (mins < 60) return `قبل ${mins} دقيقة`;
+    if (hours < 24) return `قبل ${hours} ساعة`;
+    if (days < 30) return `قبل ${days} يوم`;
+    return formatDate(d);
+  }
   if (mins < 1) return 'just now';
   if (mins < 60) return `${mins}m ago`;
-  const hours = Math.round(mins / 60);
   if (hours < 24) return `${hours}h ago`;
-  const days = Math.round(hours / 24);
   if (days < 30) return `${days}d ago`;
   return formatDate(d);
 }
+
 
 export function initials(name: string): string {
   return name
@@ -98,5 +106,20 @@ export const STATUS_LABELS: Record<string, string> = {
   RESOLVED: 'Resolved', DISMISSED: 'Dismissed', ACTIVE: 'Active', SUSPENDED: 'Suspended',
   UNVERIFIED: 'Unverified', VERIFIED: 'Verified', REJECTED_COMPANY: 'Rejected',
 };
+
+const STATUS_LABELS_AR: Record<string, string> = {
+  SUBMITTED: 'متقدم', REVIEWING: 'تحت المراجعة', SHORTLISTED: 'قائمة مختصرة',
+  INTERVIEW: 'مقابلة', OFFER: 'عرض', HIRED: 'تم التعيين', REJECTED: 'لم يتم الاختيار',
+  WITHDRAWN: 'مسحوب', DRAFT: 'مسودة', PUBLISHED: 'منشور', CLOSED: 'مقفول',
+  PENDING: 'قيد الانتظار', AWAITING_VERIFICATION: 'بانتظار التأكيد', PAID: 'مدفوع',
+  FAILED: 'فشل', REFUNDED: 'مسترد', CANCELED: 'ملغي', OPEN: 'مفتوح',
+  RESOLVED: 'تم الحل', DISMISSED: 'مرفوض', ACTIVE: 'نشط', SUSPENDED: 'موقوف',
+  UNVERIFIED: 'غير موثق', VERIFIED: 'موثق', REJECTED_COMPANY: 'مرفوض',
+};
+
+export function statusLabel(status: string, lang: 'en' | 'ar' = 'en'): string {
+  const map = lang === 'ar' ? STATUS_LABELS_AR : STATUS_LABELS;
+  return map[status] ?? status;
+}
 
 export const APPLICATION_STAGES = ['SUBMITTED', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFER', 'HIRED'] as const;

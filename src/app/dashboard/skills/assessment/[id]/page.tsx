@@ -4,10 +4,13 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { submitAssessmentAction } from '@/app/actions/skills';
 import { Card } from '@/components/ui';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Assessment' };
 
 export default async function AssessmentPage({ params }: { params: Promise<{ id: string }> }) {
+  const lang = await getLang();
   const { id } = await params;
   await requireUser();
   const assessment = await prisma.assessment.findUnique({ where: { id }, include: { skill: true } });
@@ -16,7 +19,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/dashboard/skills" className="btn-ghost btn-sm">← Skills & learning</Link>
+      <Link href="/dashboard/skills" className="btn-ghost btn-sm">{t(lang, "← Skills & learning", "← المهارات والتعلم")}</Link>
       <Card className="card-pad">
         <h1 className="text-xl font-semibold text-slate-900">{assessment.title}</h1>
         <p className="mt-1 text-sm text-slate-600">{assessment.description}</p>
@@ -36,7 +39,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
               </div>
             </fieldset>
           ))}
-          <button className="btn-primary w-full">Submit answers</button>
+          <button className="btn-primary w-full">{t(lang, "Submit answers", "سلّم الإجابات")}</button>
         </form>
       </Card>
     </div>

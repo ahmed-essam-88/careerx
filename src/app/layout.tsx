@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { dirFor } from '@/lib/i18n';
+import { getLang } from '@/lib/lang-server';
 
 export const metadata: Metadata = {
   title: { default: 'CAREERX — self-hosted career platform', template: '%s · CAREERX' },
@@ -15,9 +17,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
+    <html lang={lang} dir={dirFor(lang)}>
       <body>{children}<footer style={{textAlign:"center",padding:"14px 16px",fontSize:13,opacity:0.75}}><span dir="rtl" lang="ar">© احمد عصام محمد توفيق حسن</span></footer></body>
     </html>
   );

@@ -6,6 +6,9 @@ import {
 import { getPlans } from '@/lib/account';
 import { formatMoney } from '@/lib/utils';
 import { getSessionUser } from '@/lib/auth';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
+import { LangToggle } from '@/components/LangToggle';
 
 const FEATURES = [
   { icon: Bot, title: 'Career assistant', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.' },
@@ -17,6 +20,7 @@ const FEATURES = [
 ];
 
 export default async function LandingPage() {
+  const lang = await getLang();
   const [plans, user] = await Promise.all([getPlans(), getSessionUser()]);
 
   return (
@@ -28,18 +32,19 @@ export default async function LandingPage() {
             <span className="text-sm font-bold tracking-wide text-white">CAREERX</span>
           </Link>
           <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-            <a href="#features" className="hover:text-white">Features</a>
-            <a href="#how" className="hover:text-white">How it works</a>
-            <a href="#plans" className="hover:text-white">Plans</a>
-            <a href="#free" className="hover:text-white">Free and open</a>
+            <a href="#features" className="hover:text-white">{t(lang, "Features", "الميزات")}</a>
+            <a href="#how" className="hover:text-white">{t(lang, "How it works", "بيشتغل إزاي")}</a>
+            <a href="#plans" className="hover:text-white">{t(lang, "Plans", "الخطط")}</a>
+            <a href="#free" className="hover:text-white">{t(lang, "Free and open", "مجاني ومفتوح")}</a>
           </nav>
+          <LangToggle lang={lang} />
           <div className="flex items-center gap-2">
             {user ? (
-              <Link href="/dashboard" className="btn-primary btn-sm">Open dashboard</Link>
+              <Link href="/dashboard" className="btn-primary btn-sm">{t(lang, "Open dashboard", "افتح لوحة التحكم")}</Link>
             ) : (
               <>
-                <Link href="/login" className="btn-ghost btn-sm text-slate-300 hover:text-white">Sign in</Link>
-                <Link href="/register" className="btn-primary btn-sm">Get started</Link>
+                <Link href="/login" className="btn-ghost btn-sm text-slate-300 hover:text-white">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
+                <Link href="/register" className="btn-primary btn-sm">{t(lang, "Get started", "ابدأ")}</Link>
               </>
             )}
           </div>
@@ -51,19 +56,16 @@ export default async function LandingPage() {
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200">
-              <Sparkles size={13} /> Career platform with a self-hosted assistant
+              <Sparkles size={13} /> {t(lang, "Career platform with a self-hosted assistant", "منصة مهنية بمساعد مستضاف بنفسك")}
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Your whole career,<br />
-              <span className="bg-gradient-to-r from-brand-300 to-mint-400 bg-clip-text text-transparent">in one workspace.</span>
+              <span className="bg-gradient-to-r from-brand-300 to-mint-400 bg-clip-text text-transparent">{t(lang, "in one workspace.", "في مساحة واحدة.")}</span>
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
-              Build an ATS-ready CV, get honest feedback, find and apply to jobs, prove your skills with assessments,
-              and manage hiring from one platform - built entirely with free and open-source tools.
-            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">{t(lang, "Build an ATS-ready CV, get honest feedback, find and apply to jobs, prove your skills with assessments, and manage hiring from one platform - built entirely with free and open-source tools.", "اعمل سيرة جاهزة لأنظمة التوظيف، وخد ملاحظات صريحة، ودوّر وقدّم على وظائف، وأثبت مهاراتك بالاختبارات، وأدر التوظيف من منصة واحدة مبنية بالكامل بأدوات مجانية ومفتوحة المصدر.")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/register" className="btn-primary">Create free account <ArrowRight size={16} /></Link>
-              <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">Sign in</Link>
+              <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
             </div>
             <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 text-sm">
               {[['8', 'Career tools'], ['3', 'CV templates'], ['0', 'Cost to run']].map(([value, label]) => (
@@ -78,7 +80,7 @@ export default async function LandingPage() {
           <div className="relative animate-fade-up">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 shadow-2xl backdrop-blur">
               <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
-                <span>Application pipeline</span><span className="text-mint-400">live</span>
+                <span>{t(lang, "Application pipeline", "مسار الطلبات")}</span><span className="text-mint-400">{t(lang, "live", "منشور")}</span>
               </div>
               <div className="space-y-2">
                 {[
@@ -97,8 +99,8 @@ export default async function LandingPage() {
                 ))}
               </div>
               <div className="mt-3 rounded-lg border border-white/10 bg-ink-soft p-3">
-                <p className="text-xs text-slate-400">Career assistant</p>
-                <p className="mt-1 text-sm text-slate-200">“Your CV shows strong React work. Add one measurable result per bullet, and add Docker - it appears in 6 of the 8 roles you saved.”</p>
+                <p className="text-xs text-slate-400">{t(lang, "Career assistant", "المساعد المهني")}</p>
+                <p className="mt-1 text-sm text-slate-200">{t(lang, "“Your CV shows strong React work. Add one measurable result per bullet, and add Docker - it appears in 6 of the 8 roles you saved.”", "«سيرتك بتوضح شغل React قوي. ضيف نتيجة قابلة للقياس لكل نقطة، وضيف Docker لأنه مطلوب في 6 من 8 وظائف حفظتها.»")}</p>
               </div>
             </div>
           </div>
@@ -106,8 +108,8 @@ export default async function LandingPage() {
       </section>
 
       <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Everything a job search needs</h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">Separate experiences for candidates, employers and administrators, backed by one PostgreSQL-ready schema.</p>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Everything a job search needs", "كل اللي محتاجه في البحث عن شغل")}</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">{t(lang, "Separate experiences for candidates, employers and administrators, backed by one PostgreSQL-ready schema.", "تجارب منفصلة للمتقدمين وأصحاب العمل والإدارة، على مخطط قاعدة بيانات واحد جاهز لـ PostgreSQL.")}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="card card-pad transition hover:-translate-y-0.5 hover:shadow-lg">
@@ -136,18 +138,18 @@ export default async function LandingPage() {
       </section>
 
       <section id="plans" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Simple plans</h2>
-        <p className="mt-2 text-sm text-slate-600">Premium is activated by bank transfer verified by an administrator. No card details are ever stored.</p>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Simple plans", "خطط بسيطة")}</h2>
+        <p className="mt-2 text-sm text-slate-600">{t(lang, "Premium is activated by bank transfer verified by an administrator. No card details are ever stored.", "الخطة المدفوعة بتتفعّل بتحويل بنكي تأكده الإدارة. مفيش بيانات كارت بتتخزن.")}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {plans.map((plan) => (
             <div key={plan.code} className={`card card-pad ${plan.code === 'PREMIUM' ? 'ring-2 ring-brand-500' : ''}`}>
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold text-slate-900">{plan.name}</h3>
-                {plan.code === 'PREMIUM' ? <span className="badge-brand">Most popular</span> : null}
+                {plan.code === 'PREMIUM' ? <span className="badge-brand">{t(lang, "Most popular", "الأكثر استخدامًا")}</span> : null}
               </div>
               <p className="mt-3 text-3xl font-semibold text-slate-900">
                 {plan.priceCents === 0 ? 'Free' : formatMoney(plan.priceCents, plan.currency)}
-                {plan.priceCents > 0 ? <span className="text-sm font-normal text-slate-500"> / month</span> : null}
+                {plan.priceCents > 0 ? <span className="text-sm font-normal text-slate-500"> {t(lang, "/ month", "/ شهر")}</span> : null}
               </p>
               <ul className="mt-4 space-y-2 text-sm text-slate-600">
                 {plan.features.map((f) => <li key={f} className="flex gap-2"><Check size={15} className="mt-0.5 text-mint-600" /> {f}</li>)}
@@ -161,12 +163,8 @@ export default async function LandingPage() {
       <section id="free" className="border-t border-slate-200 bg-ink text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <h2 className="text-2xl font-semibold">Free to run, open to own</h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-300">
-              CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and a free shared model service for the assistant.
-              There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in
-              FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.
-            </p>
+            <h2 className="text-2xl font-semibold">{t(lang, "Free to run, open to own", "مجاني في التشغيل ومفتوح للامتلاك")}</h2>
+            <p className="mt-2 max-w-xl text-sm text-slate-300">{t(lang, "CAREERX runs on Next.js, PostgreSQL or SQLite, self-hosted authentication and a free shared model service for the assistant. There are no paid APIs, no Firebase, no card-on-file services. Every dependency, its licence and its limits is listed in FREE_SERVICES.md, and LOCAL_SETUP.md gets you running offline.", "CAREERX شغّال على Next.js وPostgreSQL أو SQLite، بمصادقة مستضافة بنفسك وخدمة موديل مشتركة مجانية للمساعد. مفيش APIs مدفوعة ولا Firebase ولا خدمات بتحفظ كروت. كل اعتمادية ورخصتها وحدودها مكتوبة في FREE_SERVICES.md، وLOCAL_SETUP.md بيشغّلك أوفلاين.")}</p>
             <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
               {['No paid APIs', 'No card required', 'Self-hosted auth', 'Owner-controlled payments', 'Full source'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1"><Lock size={12} /> {t}</span>
@@ -191,9 +189,9 @@ export default async function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 sm:px-6">
           <p>© {new Date().getFullYear()} CAREERX. Demo companies and jobs are labelled as sample data.</p>
           <div className="flex gap-4">
-            <Link href="/login" className="hover:text-slate-800">Sign in</Link>
-            <Link href="/register" className="hover:text-slate-800">Create account</Link>
-            <Link href="/verify" className="hover:text-slate-800">Verify a certificate</Link>
+            <Link href="/login" className="hover:text-slate-800">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
+            <Link href="/register" className="hover:text-slate-800">{t(lang, "Create account", "إنشاء حساب")}</Link>
+            <Link href="/verify" className="hover:text-slate-800">{t(lang, "Verify a certificate", "تحقق من شهادة")}</Link>
           </div>
         </div>
       </footer>

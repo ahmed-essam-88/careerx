@@ -4,10 +4,13 @@ import { requireUser } from '@/lib/auth';
 import { getSettings } from '@/lib/settings';
 import { formatDate, formatMoney } from '@/lib/utils';
 import { PrintTrigger } from '@/components/PrintTrigger';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Invoice' };
 
 export default async function InvoicePage({ params }: { params: Promise<{ orderId: string }> }) {
+  const lang = await getLang();
   const { orderId } = await params;
   const user = await requireUser();
   const order = await prisma.order.findFirst({ where: { id: orderId, userId: user.id } });
@@ -24,25 +27,25 @@ export default async function InvoicePage({ params }: { params: Promise<{ orderI
             <p className="text-xs text-slate-500">{settings['site.supportEmail']}</p>
           </div>
           <div className="text-right">
-            <p className="text-sm font-semibold text-slate-900">Invoice</p>
+            <p className="text-sm font-semibold text-slate-900">{t(lang, "Invoice", "الفاتورة")}</p>
             <p className="font-mono text-xs text-slate-600">{order.invoiceNo}</p>
             <p className="text-xs text-slate-500">{formatDate(order.createdAt)}</p>
           </div>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-500">Billed to</p>
+            <p className="text-xs uppercase tracking-wide text-slate-500">{t(lang, "Billed to", "الفاتورة على")}</p>
             <p className="mt-1 font-medium text-slate-900">{user.name}</p>
             <p className="text-slate-600">{user.email}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-500">Status</p>
+            <p className="text-xs uppercase tracking-wide text-slate-500">{t(lang, "Status", "الحالة")}</p>
             <p className="mt-1 font-medium text-slate-900">{order.status}</p>
             {order.verifiedAt ? <p className="text-xs text-slate-500">Verified {formatDate(order.verifiedAt)}</p> : null}
           </div>
         </div>
         <table className="mt-6 w-full text-sm">
-          <thead><tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500"><th className="py-2">Description</th><th className="py-2 text-right">Amount</th></tr></thead>
+          <thead><tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500"><th className="py-2">{t(lang, "Description", "الوصف")}</th><th className="py-2 text-right">{t(lang, "Amount", "المبلغ")}</th></tr></thead>
           <tbody>
             <tr className="border-b border-slate-100"><td className="py-3">{order.planCode} plan · 1 month</td><td className="py-3 text-right">{formatMoney(order.amountCents, order.currency)}</td></tr>
           </tbody>

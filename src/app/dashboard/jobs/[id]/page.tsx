@@ -5,13 +5,16 @@ import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
 import { applyAction, toggleSaveJobAction } from '@/app/actions/jobs';
 import { reportAction } from '@/app/actions/reports';
-import { csvToList, formatDate, STATUS_LABELS } from '@/lib/utils';
+import { csvToList, formatDate, STATUS_LABELS , statusLabel} from '@/lib/utils';
 import { Alert, Badge, Card, Field, SectionTitle, SampleDataNotice } from '@/components/ui';
 import { UploadField } from '@/components/UploadField';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Job details' };
 
 export default async function JobDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; message?: string }> }) {
+  const lang = await getLang();
   const { id } = await params;
   const query = await searchParams;
   const user = await requireUser();
@@ -37,7 +40,7 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
 
   return (
     <div className="space-y-5">
-      <Link href="/dashboard/jobs" className="btn-ghost btn-sm"><ArrowLeft size={14} /> All jobs</Link>
+      <Link href="/dashboard/jobs" className="btn-ghost btn-sm"><ArrowLeft size={14} /> {t(lang, "All jobs", "كل الوظائف")}</Link>
       {query.error ? <Alert tone="error">{query.error}</Alert> : null}
       {query.message ? <Alert tone="success">{query.message}</Alert> : null}
 
@@ -48,8 +51,8 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-semibold text-slate-900">{job.title}</h1>
-                  {job.isSample ? <Badge tone="amber">sample</Badge> : null}
-                  {job.status === 'CLOSED' ? <Badge tone="rose">closed</Badge> : null}
+                  {job.isSample ? <Badge tone="amber">{t(lang, "sample", "تجريبي")}</Badge> : null}
+                  {job.status === 'CLOSED' ? <Badge tone="rose">{t(lang, "closed", "مقفول")}</Badge> : null}
                 </div>
                 <p className="mt-1 text-sm text-slate-600">{job.company.name}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
@@ -63,7 +66,7 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
               </div>
               <form action={toggleSaveJobAction}>
                 <input type="hidden" name="jobId" value={job.id} />
-                <input type="hidden" name="back" value={`/dashboard/jobs/${job.id}`} />
+                <input type="hidden" name={t(lang, "back", "رجوع")} value={`/dashboard/jobs/${job.id}`} />
                 <button className="btn-secondary btn-sm"><Bookmark size={13} fill={saved ? 'currentColor' : 'none'} /> {saved ? 'Saved' : 'Save'}</button>
               </form>
             </div>
@@ -72,45 +75,45 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
 
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-700">
               <div>
-                <h2 className="mb-1 text-sm font-semibold text-slate-900">About the role</h2>
+                <h2 className="mb-1 text-sm font-semibold text-slate-900">{t(lang, "About the role", "عن الوظيفة")}</h2>
                 <p className="whitespace-pre-line">{job.description}</p>
               </div>
               {job.responsibilities ? (
                 <div>
-                  <h2 className="mb-1 text-sm font-semibold text-slate-900">Responsibilities</h2>
+                  <h2 className="mb-1 text-sm font-semibold text-slate-900">{t(lang, "Responsibilities", "المسؤوليات")}</h2>
                   <p className="whitespace-pre-line">{job.responsibilities}</p>
                 </div>
               ) : null}
               {job.requirements ? (
                 <div>
-                  <h2 className="mb-1 text-sm font-semibold text-slate-900">Requirements</h2>
+                  <h2 className="mb-1 text-sm font-semibold text-slate-900">{t(lang, "Requirements", "المتطلبات")}</h2>
                   <p className="whitespace-pre-line">{job.requirements}</p>
                 </div>
               ) : null}
               {skills.length ? (
                 <div>
-                  <h2 className="mb-2 text-sm font-semibold text-slate-900">Skills</h2>
+                  <h2 className="mb-2 text-sm font-semibold text-slate-900">{t(lang, "Skills", "المهارات")}</h2>
                   <div className="flex flex-wrap gap-1.5">{skills.map((s) => <span key={s} className="badge-brand">{s}</span>)}</div>
                 </div>
               ) : null}
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
-              <Link href={`/dashboard/ai?tool=jd-analysis&jobId=${job.id}`} className="btn-secondary btn-sm"><Sparkles size={13} /> Analyse with AI</Link>
-              <Link href={`/dashboard/ai?tool=cover-letter&jobId=${job.id}`} className="btn-secondary btn-sm">Draft a cover letter</Link>
+              <Link href={`/dashboard/ai?tool=jd-analysis&jobId=${job.id}`} className="btn-secondary btn-sm"><Sparkles size={13} /> {t(lang, "Analyse with AI", "حلّل بالمساعد")}</Link>
+              <Link href={`/dashboard/ai?tool=cover-letter&jobId=${job.id}`} className="btn-secondary btn-sm">{t(lang, "Draft a cover letter", "اكتب مسودة خطاب التقديم")}</Link>
               <form action={reportAction}>
                 <input type="hidden" name="targetType" value="JOB" />
                 <input type="hidden" name="targetId" value={job.id} />
                 <input type="hidden" name="reason" value="Reported from job page" />
-                <input type="hidden" name="back" value={`/dashboard/jobs/${job.id}`} />
-                <button className="btn-ghost btn-sm text-slate-500"><Flag size={13} /> Report this listing</button>
+                <input type="hidden" name={t(lang, "back", "رجوع")} value={`/dashboard/jobs/${job.id}`} />
+                <button className="btn-ghost btn-sm text-slate-500"><Flag size={13} /> {t(lang, "Report this listing", "بلّغ عن الإعلان ده")}</button>
               </form>
             </div>
           </Card>
 
           {similar.length ? (
             <Card className="card-pad">
-              <SectionTitle title="Similar roles" />
+              <SectionTitle title={t(lang, "Similar roles", "وظائف مشابهة")} />
               <div className="space-y-2">
                 {similar.map((s) => (
                   <Link key={s.id} href={`/dashboard/jobs/${s.id}`} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm hover:border-brand-300">
@@ -125,29 +128,29 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
 
         <div className="space-y-5">
           <Card className="card-pad">
-            <SectionTitle title={application ? 'Your application' : 'Apply'} subtitle={application ? `Status: ${STATUS_LABELS[application.status] ?? application.status}` : `${job._count.applications} applicants so far`} />
+            <SectionTitle title={application ? 'Your application' : 'Apply'} subtitle={application ? `Status: ${statusLabel(application.status, lang)}` : `${job._count.applications} applicants so far`} />
             {application ? (
               <div className="space-y-3">
                 <p className="text-sm text-slate-600">You applied {formatDate(application.createdAt)}. Track every stage from your applications page.</p>
-                <Link href={`/dashboard/applications/${application.id}`} className="btn-primary w-full">View application</Link>
+                <Link href={`/dashboard/applications/${application.id}`} className="btn-primary w-full">{t(lang, "View application", "اعرض الطلب")}</Link>
               </div>
             ) : job.status !== 'PUBLISHED' ? (
-              <p className="text-sm text-slate-600">This role is closed and no longer accepts applications.</p>
+              <p className="text-sm text-slate-600">{t(lang, "This role is closed and no longer accepts applications.", "الوظيفة دي مقفولة ومش بتقبل طلبات جديدة.")}</p>
             ) : (
               <form action={applyAction} className="space-y-3">
                 <input type="hidden" name="jobId" value={job.id} />
-                <Field label="CV" htmlFor="cvId" hint={cvs.length ? undefined : 'Create a CV first to attach one - you can still apply.'}>
+                <Field label={t(lang, "CV", "السيرة")} htmlFor="cvId" hint={cvs.length ? undefined : 'Create a CV first to attach one - you can still apply.'}>
                   <select id="cvId" name="cvId" className="select" defaultValue={cvs.find((c) => c.isDefault)?.id ?? cvs[0]?.id ?? ''}>
-                    <option value="">No CV attached</option>
+                    <option value="">{t(lang, "No CV attached", "مفيش سيرة مرفقة")}</option>
                     {cvs.map((cv) => <option key={cv.id} value={cv.id}>{cv.title}{cv.isDefault ? ' (default)' : ''}</option>)}
                   </select>
                 </Field>
-                <Field label="Cover letter" htmlFor="coverLetter" hint="Optional. AI can draft one, but review it first.">
-                  <textarea id="coverLetter" name="coverLetter" className="textarea" rows={5} placeholder="Why you are a good fit" />
+                <Field label={t(lang, "Cover letter", "خطاب التقديم")} htmlFor="coverLetter" hint={t(lang, "Optional. AI can draft one, but review it first.", "اختياري. المساعد يقدر يكتب مسودة، بس راجعها الأول.")}>
+                  <textarea id="coverLetter" name="coverLetter" className="textarea" rows={5} placeholder={t(lang, "Why you are a good fit", "ليه إنت مناسب")} />
                 </Field>
                 <UploadField />
-                <button className="btn-primary w-full">Submit application</button>
-                <p className="text-xs text-slate-500">Your profile and chosen CV are shared with this employer only.</p>
+                <button className="btn-primary w-full">{t(lang, "Submit application", "قدّم الطلب")}</button>
+                <p className="text-xs text-slate-500">{t(lang, "Your profile and chosen CV are shared with this employer only.", "بياناتك والسيرة اللي اخترتها بتتشارك مع صاحب العمل ده بس.")}</p>
               </form>
             )}
           </Card>
@@ -162,8 +165,8 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
             </div>
             {job.company.about ? <p className="mt-3 text-sm text-slate-600">{job.company.about}</p> : null}
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
-              {job.company.verificationStatus === 'VERIFIED' ? <Badge tone="mint">Verified company</Badge> : <Badge>Not verified</Badge>}
-              {job.company.website ? <a href={job.company.website} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">Website</a> : null}
+              {job.company.verificationStatus === 'VERIFIED' ? <Badge tone="mint">{t(lang, "Verified company", "شركة موثقة")}</Badge> : <Badge>{t(lang, "Not verified", "مش موثقة")}</Badge>}
+              {job.company.website ? <a href={job.company.website} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">{t(lang, "Website", "الموقع")}</a> : null}
             </div>
           </Card>
         </div>

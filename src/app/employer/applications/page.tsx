@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
-import { formatDate, STATUS_LABELS } from '@/lib/utils';
+import { formatDate, STATUS_LABELS , statusLabel} from '@/lib/utils';
 import { Badge, Card, EmptyState } from '@/components/ui';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Applicants' };
 
 export default async function EmployerApplicationsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  const lang = await getLang();
   const params = await searchParams;
   const user = await requireUser();
   const membership = await prisma.companyMember.findFirst({ where: { userId: user.id } });
@@ -24,23 +27,23 @@ export default async function EmployerApplicationsPage({ searchParams }: { searc
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Applicants</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Applicants", "المتقدمين")}</h1>
         <p className="mt-1 text-sm text-slate-600">{applications.length} application{applications.length === 1 ? '' : 's'}</p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Link href="/employer/applications" className={`btn-secondary btn-sm ${!params.status ? 'ring-1 ring-brand-400' : ''}`}>All</Link>
+        <Link href="/employer/applications" className={`btn-secondary btn-sm ${!params.status ? 'ring-1 ring-brand-400' : ''}`}>{t(lang, "All", "الكل")}</Link>
         {stages.map((s) => (
-          <Link key={s} href={`/employer/applications?status=${s}`} className={`btn-secondary btn-sm ${params.status === s ? 'ring-1 ring-brand-400' : ''}`}>{STATUS_LABELS[s] ?? s}</Link>
+          <Link key={s} href={`/employer/applications?status=${s}`} className={`btn-secondary btn-sm ${params.status === s ? 'ring-1 ring-brand-400' : ''}`}>{statusLabel(s, lang)}</Link>
         ))}
       </div>
 
       {applications.length === 0 ? (
-        <EmptyState title="No applications in this view" body="Applications appear here as candidates apply to your published jobs." />
+        <EmptyState title={t(lang, "No applications in this view", "مفيش طلبات في العرض ده")} body="Applications appear here as candidates apply to your published jobs." />
       ) : (
         <Card className="overflow-hidden">
           <div className="table-wrap border-0">
             <table className="table">
-              <thead><tr><th>Candidate</th><th>Role</th><th>Stage</th><th>Applied</th><th></th></tr></thead>
+              <thead><tr><th>{t(lang, "Candidate", "متقدم")}</th><th>{t(lang, "Role", "الدور")}</th><th>{t(lang, "Stage", "المرحلة")}</th><th>{t(lang, "Applied", "متقدم")}</th><th></th></tr></thead>
               <tbody>
                 {applications.map((a) => (
                   <tr key={a.id}>
@@ -49,9 +52,9 @@ export default async function EmployerApplicationsPage({ searchParams }: { searc
                       <p className="text-xs text-slate-500">{a.user.headline ?? a.user.email}</p>
                     </td>
                     <td className="text-slate-600">{a.job.title}</td>
-                    <td><Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' || a.status === 'WITHDRAWN' ? 'rose' : 'brand'}>{STATUS_LABELS[a.status] ?? a.status}</Badge></td>
+                    <td><Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' || a.status === 'WITHDRAWN' ? 'rose' : 'brand'}>{statusLabel(a.status, lang)}</Badge></td>
                     <td className="text-slate-500">{formatDate(a.createdAt)}</td>
-                    <td className="text-right"><Link href={`/employer/applications/${a.id}`} className="btn-secondary btn-sm">Open</Link></td>
+                    <td className="text-right"><Link href={`/employer/applications/${a.id}`} className="btn-secondary btn-sm">{t(lang, "Open", "مفتوح")}</Link></td>
                   </tr>
                 ))}
               </tbody>

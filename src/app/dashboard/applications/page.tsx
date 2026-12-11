@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { ClipboardList } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { requireUser } from '@/lib/auth';
-import { formatDate, STATUS_LABELS } from '@/lib/utils';
+import { formatDate, STATUS_LABELS , statusLabel} from '@/lib/utils';
 import { Badge, Card, EmptyState } from '@/components/ui';
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const metadata = { title: 'Applications' };
 
 export default async function ApplicationsPage() {
+  const lang = await getLang();
   const user = await requireUser();
   const applications = await prisma.application.findMany({
     where: { userId: user.id },
@@ -21,16 +24,16 @@ export default async function ApplicationsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Applications</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Applications", "الطلبات")}</h1>
         <p className="mt-1 text-sm text-slate-600">{active.length} active · {closed.length} closed</p>
       </div>
       {applications.length === 0 ? (
-        <EmptyState title="No applications yet" body="Apply to a role and every stage will be tracked here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">Browse jobs</Link>} />
+        <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body="Apply to a role and every stage will be tracked here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
       ) : (
         <Card className="overflow-hidden">
           <div className="table-wrap border-0">
             <table className="table">
-              <thead><tr><th>Role</th><th>Company</th><th>Stage</th><th>Next step</th><th>Updated</th></tr></thead>
+              <thead><tr><th>{t(lang, "Role", "الدور")}</th><th>{t(lang, "Company", "الشركة")}</th><th>{t(lang, "Stage", "المرحلة")}</th><th>{t(lang, "Next step", "الخطوة التالية")}</th><th>{t(lang, "Updated", "آخر تحديث")}</th></tr></thead>
               <tbody>
                 {applications.map((a) => {
                   const nextInterview = a.interviews.find((i) => i.status === 'SCHEDULED' && i.scheduledAt.getTime() > Date.now());
@@ -38,7 +41,7 @@ export default async function ApplicationsPage() {
                     <tr key={a.id}>
                       <td className="font-medium text-slate-900"><Link href={`/dashboard/applications/${a.id}`} className="hover:underline">{a.job.title}</Link></td>
                       <td className="text-slate-600">{a.job.company.name}</td>
-                      <td><Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' || a.status === 'WITHDRAWN' ? 'rose' : 'brand'}>{STATUS_LABELS[a.status] ?? a.status}</Badge></td>
+                      <td><Badge tone={a.status === 'OFFER' || a.status === 'HIRED' ? 'mint' : a.status === 'REJECTED' || a.status === 'WITHDRAWN' ? 'rose' : 'brand'}>{statusLabel(a.status, lang)}</Badge></td>
                       <td className="text-slate-600">{nextInterview ? `Interview ${formatDate(nextInterview.scheduledAt)}` : '—'}</td>
                       <td className="text-slate-500">{formatDate(a.updatedAt)}</td>
                     </tr>
@@ -50,7 +53,7 @@ export default async function ApplicationsPage() {
         </Card>
       )}
       {applications.length ? (
-        <p className="flex items-center gap-2 text-xs text-slate-500"><ClipboardList size={13} /> Stage changes, interviews and messages are all recorded per application.</p>
+        <p className="flex items-center gap-2 text-xs text-slate-500"><ClipboardList size={13} /> {t(lang, "Stage changes, interviews and messages are all recorded per application.", "تغييرات المرحلة والمقابلات والرسائل كلها بتتسجل لكل طلب.")}</p>
       ) : null}
     </div>
   );
