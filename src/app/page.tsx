@@ -59,7 +59,7 @@ export default async function LandingPage() {
               <Sparkles size={13} /> {t(lang, "Career platform with a self-hosted assistant", "منصة مهنية بمساعد مستضاف بنفسك")}
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Your whole career,<br />
+              {t(lang, "Your whole career,", "كل رحلتك المهنية،")}<br />
               <span className="bg-gradient-to-r from-brand-300 to-mint-400 bg-clip-text text-transparent">{t(lang, "in one workspace.", "في مساحة واحدة.")}</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">{t(lang, "Build an ATS-ready CV, get honest feedback, find and apply to jobs, prove your skills with assessments, and manage hiring from one platform - built entirely with free and open-source tools.", "اعمل سيرة جاهزة لأنظمة التوظيف، وخد ملاحظات صريحة، ودوّر وقدّم على وظائف، وأثبت مهاراتك بالاختبارات، وأدر التوظيف من منصة واحدة مبنية بالكامل بأدوات مجانية ومفتوحة المصدر.")}</p>
