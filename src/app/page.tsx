@@ -124,9 +124,9 @@ export default async function LandingPage() {
       <section id="how" className="border-y border-slate-200 bg-slate-50/70">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-3">
           {[
-            ['1', 'Build your profile', 'Add education, experience, projects and skills once. Everything else reads from it.'],
-            ['2', 'Sharpen your application', 'Run reviews, close skill gaps with free resources, and export a tailored CV.'],
-            ['3', 'Apply and track', 'Apply with a saved CV, follow each stage, and keep every message in one place.'],
+            ['1', t(lang, 'Build your profile', 'ابنِ ملفك'), t(lang, 'Add education, experience, projects and skills once. Everything else reads from it.', 'ضيف تعليمك وخبرتك ومشاريعك ومهاراتك مرة واحدة، وكل حاجة تانية بتقرأ منها.')],
+            ['2', t(lang, 'Sharpen your application', 'قوّي طلبك'), t(lang, 'Run reviews, close skill gaps with free resources, and export a tailored CV.', 'اعمل مراجعات، وكمّل فجوات المهارات بمصادر مجانية، وصدّر سيرة مخصصة.')],
+            ['3', t(lang, 'Apply and track', 'قدّم وتابع'), t(lang, 'Apply with a saved CV, follow each stage, and keep every message in one place.', 'قدّم بسيرة محفوظة، وتابع كل مرحلة، وخلّي كل الرسائل في مكان واحد.')],
           ].map(([step, title, body]) => (
             <div key={step}>
               <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{step}</span>
