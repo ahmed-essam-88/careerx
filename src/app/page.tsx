@@ -64,7 +64,7 @@ export default async function LandingPage() {
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">{t(lang, "Build an ATS-ready CV, get honest feedback, find and apply to jobs, prove your skills with assessments, and manage hiring from one platform - built entirely with free and open-source tools.", "اعمل سيرة جاهزة لأنظمة التوظيف، وخد ملاحظات صريحة، ودوّر وقدّم على وظائف، وأثبت مهاراتك بالاختبارات، وأدر التوظيف من منصة واحدة مبنية بالكامل بأدوات مجانية ومفتوحة المصدر.")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/register" className="btn-primary">Create free account <ArrowRight size={16} /></Link>
+              <Link href="/register" className="btn-primary">{t(lang, "Create free account", "اعمل حساب مجاني")} <ArrowRight size={16} /></Link>
               <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
             </div>
             <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 text-sm">
@@ -84,10 +84,10 @@ export default async function LandingPage() {
               </div>
               <div className="space-y-2">
                 {[
-                  ['Frontend Developer', 'Nile Labs', 'Interview', 'bg-amber-400/15 text-amber-300'],
-                  ['Data Analyst', 'Cairo Insights', 'Shortlisted', 'bg-brand-400/15 text-brand-200'],
-                  ['Product Designer', 'Delta Studio', 'Offer', 'bg-emerald-400/15 text-emerald-300'],
-                  ['Junior Backend Engineer', 'Sahara Cloud', 'In review', 'bg-slate-400/15 text-slate-300'],
+                  ['Frontend Developer', 'Nile Labs', t(lang, 'Interview', 'مقابلة'), 'bg-amber-400/15 text-amber-300'],
+                  ['Data Analyst', 'Cairo Insights', t(lang, 'Shortlisted', 'قائمة مختصرة'), 'bg-brand-400/15 text-brand-200'],
+                  ['Product Designer', 'Delta Studio', t(lang, 'Offer', 'عرض'), 'bg-emerald-400/15 text-emerald-300'],
+                  ['Junior Backend Engineer', 'Sahara Cloud', t(lang, 'In review', 'تحت المراجعة'), 'bg-slate-400/15 text-slate-300'],
                 ].map(([role, company, stage, tone]) => (
                   <div key={role} className="flex items-center justify-between rounded-lg border border-white/10 bg-ink-soft px-3 py-2.5">
                     <div>
