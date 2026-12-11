@@ -21,7 +21,7 @@ export default async function AdminAuditPage() {
       </div>
 
       <Card className="card-pad">
-        <SectionTitle title={t(lang, "Audit log", "سجل العمليات")} subtitle={`${logs.length} recent entries`} />
+        <SectionTitle title={t(lang, "Audit log", "سجل العمليات")} subtitle={t(lang, `${logs.length} recent entries`, `${logs.length} سجل حديث`)} />
         <div className="table-wrap">
           <table className="table">
             <thead><tr><th>{t(lang, "Action", "العملية")}</th><th>{t(lang, "Entity", "العنصر")}</th><th>{t(lang, "Actor", "المنفّذ")}</th><th>{t(lang, "IP", "IP")}</th><th>{t(lang, "When", "الوقت")}</th></tr></thead>

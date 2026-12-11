@@ -43,7 +43,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       />
 
       <Card className="card-pad">
-        <SectionTitle title={t(lang, "Account security", "أمان الحساب")} subtitle={`${user.email} · ${user.emailVerified ? 'email verified' : 'email not verified'}`} />
+        <SectionTitle title={t(lang, "Account security", "أمان الحساب")} subtitle={`${user.email} · ${user.emailVerified ? t(lang, 'email verified', 'الإيميل متأكد') : t(lang, 'email not verified', 'الإيميل مش متأكد')}`} />
         <form action={changePasswordAction} className="grid gap-3 sm:grid-cols-3">
           <input className="input" type="password" name={t(lang, "current", "الحالي")} placeholder={t(lang, "Current password", "كلمة السر الحالية")} required autoComplete="current-password" />
           <input className="input" type="password" name="password" placeholder={t(lang, "New password", "كلمة السر الجديدة")} required autoComplete="new-password" />

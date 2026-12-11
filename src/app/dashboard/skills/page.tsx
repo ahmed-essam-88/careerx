@@ -41,7 +41,7 @@ export default async function SkillsPage({ searchParams }: { searchParams: Promi
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="card-pad">
-          <SectionTitle title={t(lang, "My skills", "مهاراتي")} subtitle={`${mine.length} saved`} />
+          <SectionTitle title={t(lang, "My skills", "مهاراتي")} subtitle={t(lang, `${mine.length} saved`, `${mine.length} محفوظة`)} />
           {mine.length === 0 ? <p className="text-sm text-slate-500">{t(lang, "No skills yet - add a few below.", "مفيش مهارات لسه، ضيف كام واحدة تحت.")}</p> : null}
           <div className="space-y-2">
             {mine.map((s) => (
@@ -134,7 +134,7 @@ export default async function SkillsPage({ searchParams }: { searchParams: Promi
         </Card>
 
         <Card className="card-pad">
-          <SectionTitle title={t(lang, "Portfolio", "أعمالي")} subtitle={`${projects.length} project${projects.length === 1 ? '' : 's'}`} />
+          <SectionTitle title={t(lang, "Portfolio", "أعمالي")} subtitle={t(lang, `${projects.length} projects`, `${projects.length} مشروع`)} />
           <div className="space-y-2">
             {projects.map((p) => (
               <div key={p.id} className="rounded-lg border border-slate-200 px-3 py-2">

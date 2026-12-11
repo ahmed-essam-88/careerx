@@ -129,9 +129,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <SectionTitle title={t(lang, "Career assistant", "المساعد المهني")} subtitle={t(lang, "Grounded in your profile", "مبني على بياناتك")} />
           <div className="space-y-2">
             {[
-              ['CV feedback', '/dashboard/ai?tool=cv-review'],
-              ['Skills gap', '/dashboard/ai?tool=skills-gap'],
-              ['Interview prep', '/dashboard/ai?tool=interview-prep'],
+              [t(lang, 'CV feedback', 'ملاحظات على السيرة'), '/dashboard/ai?tool=cv-review'],
+              [t(lang, 'Skills gap', 'فجوات المهارات'), '/dashboard/ai?tool=skills-gap'],
+              [t(lang, 'Interview prep', 'التحضير للمقابلة'), '/dashboard/ai?tool=interview-prep'],
             ].map(([label, href]) => (
               <Link key={label} href={href} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm hover:border-brand-300 hover:bg-brand-50/40">
                 <span>{label}</span><ArrowRight size={15} className="text-slate-400" />
@@ -142,7 +142,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Card>
 
         <Card className="card-pad">
-          <SectionTitle title={t(lang, "Skills snapshot", "ملخص المهارات")} subtitle={`${skills.length} on your profile`} />
+          <SectionTitle title={t(lang, "Skills snapshot", "ملخص المهارات")} subtitle={t(lang, `${skills.length} on your profile`, `${skills.length} في بياناتك`)} />
           {skills.length === 0 ? (
             <p className="text-sm text-slate-600">{t(lang, "Add skills and take an assessment to earn a verified certificate.", "ضيف مهارات وادخل اختبار عشان تاخد شهادة موثقة.")}</p>
           ) : (
