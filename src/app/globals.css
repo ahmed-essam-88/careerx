@@ -13,7 +13,7 @@ body {
   @apply bg-[#f6f7fb] text-slate-800 antialiased;
 }
 
-::selection { background: #c7d2fe; color: #111827; }
+::selection { background: #ecd9f6; color: #171225; }
 
 @layer components {
   .btn {

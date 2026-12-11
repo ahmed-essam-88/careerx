@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: '#0b1220', soft: '#121c2e', line: '#1e2b42' },
+        ink: { DEFAULT: '#171225', soft: '#231a35', line: '#382a52' },
         brand: {
-          50: '#eef4ff', 100: '#dbe6ff', 200: '#bcd0ff', 300: '#8faeff',
-          400: '#5c82ff', 500: '#365df5', 600: '#2442d8', 700: '#1e35ae',
-          800: '#1d2f89', 900: '#1d2b6d',
+          50: '#f6eefb', 100: '#ecd9f6', 200: '#d9b3ec', 300: '#c185de',
+          400: '#a55cc9', 500: '#8a3aae', 600: '#71298f', 700: '#5b1f74',
+          800: '#491a5c', 900: '#3b1749',
         },
-        mint: { 400: '#34d399', 500: '#10b981', 600: '#059669' },
+        mint: { 400: '#c3f53c', 500: '#a8e01f', 600: '#8cbf12' },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+        sans: ['ui-sans-serif', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
         serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
