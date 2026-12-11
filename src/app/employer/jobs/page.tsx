@@ -31,7 +31,7 @@ export default async function EmployerJobsPage({ searchParams }: { searchParams:
       {params.error ? <Alert tone="error">{params.error}</Alert> : null}
 
       {jobs.length === 0 ? (
-        <EmptyState title={t(lang, "No jobs yet", "مفيش وظائف لسه")} body="Publish your first role to start receiving applications." action={<Link href="/employer/jobs/new" className="btn-primary btn-sm">{t(lang, "Post a job", "انشر وظيفة")}</Link>} />
+        <EmptyState title={t(lang, "No jobs yet", "مفيش وظائف لسه")} body={t(lang, "Publish your first role to start receiving applications.", "انشر أول وظيفة عشان تبدأ تستقبل طلبات.")} action={<Link href="/employer/jobs/new" className="btn-primary btn-sm">{t(lang, "Post a job", "انشر وظيفة")}</Link>} />
       ) : (
         <div className="space-y-3">
           {jobs.map((job) => (

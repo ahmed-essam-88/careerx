@@ -56,7 +56,7 @@ export default async function EmployerHome({ searchParams }: { searchParams: Pro
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="card-pad">
           <SectionTitle title={t(lang, "Latest applicants", "آخر المتقدمين")} action={<Link href="/employer/applications" className="text-sm text-brand-700 hover:underline">{t(lang, "All", "الكل")}</Link>} />
-          {applications.length === 0 ? <EmptyState title={t(lang, "No applicants yet", "مفيش متقدمين لسه")} body="Publish a job and applications will appear here." /> : (
+          {applications.length === 0 ? <EmptyState title={t(lang, "No applicants yet", "مفيش متقدمين لسه")} body={t(lang, "Publish a job and applications will appear here.", "انشر وظيفة والطلبات هتظهر هنا.")} /> : (
             <div className="space-y-2">
               {applications.map((a) => (
                 <Link key={a.id} href={`/employer/applications/${a.id}`} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 hover:border-brand-300">

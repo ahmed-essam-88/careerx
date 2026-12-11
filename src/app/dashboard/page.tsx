@@ -78,7 +78,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label={t(lang, "Active applications", "طلبات نشطة")} value={activeApplications.length} hint={`${applications.length} total`} icon={<ClipboardList size={18} />} />
-        <StatCard label={t(lang, "Upcoming interviews", "مقابلات قادمة")} value={upcoming.length} hint={upcoming[0] ? formatDateTime(upcoming[0].scheduledAt) : 'None scheduled'} icon={<CalendarClock size={18} />} tone="amber" />
+        <StatCard label={t(lang, "Upcoming interviews", "مقابلات قادمة")} value={upcoming.length} hint={upcoming[0] ? formatDateTime(upcoming[0].scheduledAt) : t(lang, 'None scheduled', 'مفيش مقابلات متحددة')} icon={<CalendarClock size={18} />} tone="amber" />
         <StatCard label={t(lang, "Saved jobs", "الوظائف المحفوظة")} value={savedCount} hint={t(lang, "Shortlist", "قائمة مختصرة")} icon={<Bookmark size={18} />} tone="violet" />
         <StatCard label={t(lang, "Assistant runs left", "محاولات المساعد المتبقية")} value={account.aiLeft} hint={`${account.plan.aiRunsPerMonth} ${t(lang, "per month", "في الشهر")}`} icon={<Sparkles size={18} />} tone="mint" />
       </div>
@@ -87,7 +87,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <Card className="card-pad lg:col-span-2">
           <SectionTitle title={t(lang, "Recent applications", "آخر الطلبات")} subtitle={t(lang, "Every stage change is recorded", "كل تغيير في المرحلة بيتسجل")} action={<Link href="/dashboard/applications" className="text-sm text-brand-700 hover:underline">{t(lang, "View all", "اعرض الكل")}</Link>} />
           {applications.length === 0 ? (
-            <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body="Find a role you like and apply with a saved CV." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
+            <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body={t(lang, "Find a role you like and apply with a saved CV.", "لاقي وظيفة تعجبك وقدّم عليها بسيرة محفوظة.")} action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
           ) : (
             <div className="table-wrap">
               <table className="table">
@@ -204,8 +204,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                     <p className="text-sm font-semibold text-slate-900">{job.title}</p>
                     {job.isSample ? <span className="badge-amber">{t(lang, "sample", "تجريبي")}</span> : null}
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">{job.company.name} · {job.location}{job.remote ? ' · remote' : ''}</p>
-                  <p className="mt-2 text-xs text-slate-600">{overlap > 0 ? `${overlap} of ${jobSkills.length} listed skills match your profile` : 'New role'}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">{job.company.name} · {job.location}{job.remote ? t(lang, ' · remote', ' · عن بعد') : ''}</p>
+                  <p className="mt-2 text-xs text-slate-600">{overlap > 0 ? t(lang, `${overlap} of ${jobSkills.length} listed skills match your profile`, `${overlap} من ${jobSkills.length} مهارة مطلوبة مطابقة لبياناتك`) : t(lang, 'New role', 'وظيفة جديدة')}</p>
                 </Link>
               );
             })}

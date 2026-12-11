@@ -47,7 +47,7 @@ export default async function CvListPage({ searchParams }: { searchParams: Promi
       </Alert>
 
       {cvs.length === 0 ? (
-        <EmptyState title={t(lang, "No CVs yet", "مفيش سير لسه")} body="Create your first CV from your profile, then tailor it for each role." action={<Link href="/dashboard/profile" className="btn-secondary">{t(lang, "Complete your profile first", "كمّل بياناتك الأول")}</Link>} />
+        <EmptyState title={t(lang, "No CVs yet", "مفيش سير لسه")} body={t(lang, "Create your first CV from your profile, then tailor it for each role.", "اعمل أول سيرة من بياناتك، وبعدين خصّصها لكل وظيفة.")} action={<Link href="/dashboard/profile" className="btn-secondary">{t(lang, "Complete your profile first", "كمّل بياناتك الأول")}</Link>} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cvs.map((cv) => (

@@ -101,7 +101,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
       </Card>
 
       {jobs.length === 0 ? (
-        <EmptyState title={t(lang, "No jobs match those filters", "مفيش وظائف مطابقة للفلاتر دي")} body="Try fewer filters, or search for a skill instead of a job title." action={<Link href="/dashboard/jobs" className="btn-secondary btn-sm">{t(lang, "Clear filters", "امسح الفلاتر")}</Link>} />
+        <EmptyState title={t(lang, "No jobs match those filters", "مفيش وظائف مطابقة للفلاتر دي")} body={t(lang, "Try fewer filters, or search for a skill instead of a job title.", "جرّب فلاتر أقل، أو ابحث بمهارة بدل المسمى الوظيفي.")} action={<Link href="/dashboard/jobs" className="btn-secondary btn-sm">{t(lang, "Clear filters", "امسح الفلاتر")}</Link>} />
       ) : (
         <div className="space-y-3">
           {jobs.map((job) => {

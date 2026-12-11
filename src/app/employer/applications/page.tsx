@@ -38,7 +38,7 @@ export default async function EmployerApplicationsPage({ searchParams }: { searc
       </div>
 
       {applications.length === 0 ? (
-        <EmptyState title={t(lang, "No applications in this view", "مفيش طلبات في العرض ده")} body="Applications appear here as candidates apply to your published jobs." />
+        <EmptyState title={t(lang, "No applications in this view", "مفيش طلبات في العرض ده")} body={t(lang, "Applications appear here as candidates apply to your published jobs.", "الطلبات بتظهر هنا لما المتقدمين يقدموا على وظائفك المنشورة.")} />
       ) : (
         <Card className="overflow-hidden">
           <div className="table-wrap border-0">

@@ -26,7 +26,7 @@ export default async function SavedJobsPage() {
         <p className="mt-1 text-sm text-slate-600">{t(lang, `${saved.length} roles on your shortlist`, `${saved.length} وظيفة في قائمتك`)}</p>
       </div>
       {saved.length === 0 ? (
-        <EmptyState title={t(lang, "Nothing saved yet", "مفيش حاجة محفوظة لسه")} body="Save a role from the job search to keep it here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Find jobs", "دوّر على وظائف")}</Link>} />
+        <EmptyState title={t(lang, "Nothing saved yet", "مفيش حاجة محفوظة لسه")} body={t(lang, "Save a role from the job search to keep it here.", "احفظ وظيفة من البحث عشان تفضل هنا.")} action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Find jobs", "دوّر على وظائف")}</Link>} />
       ) : (
         <div className="space-y-3">
           {saved.map(({ job }) => (

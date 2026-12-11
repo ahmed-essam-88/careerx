@@ -28,7 +28,7 @@ export default async function ApplicationsPage() {
         <p className="mt-1 text-sm text-slate-600">{t(lang, `${active.length} active · ${closed.length} closed`, `${active.length} نشط · ${closed.length} مقفول`)}</p>
       </div>
       {applications.length === 0 ? (
-        <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body="Apply to a role and every stage will be tracked here." action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
+        <EmptyState title={t(lang, "No applications yet", "مفيش طلبات لسه")} body={t(lang, "Apply to a role and every stage will be tracked here.", "قدّم على وظيفة وكل مرحلة هتتسجل هنا.")} action={<Link href="/dashboard/jobs" className="btn-primary btn-sm">{t(lang, "Browse jobs", "اتفرج على الوظائف")}</Link>} />
       ) : (
         <Card className="overflow-hidden">
           <div className="table-wrap border-0">

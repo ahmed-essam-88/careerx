@@ -25,7 +25,7 @@ export default async function NotificationsPage() {
         <form action={markAllReadAction}><button className="btn-secondary btn-sm">{t(lang, "Mark all as read", "علّم الكل كمقروء")}</button></form>
       </div>
       {notifications.length === 0 ? (
-        <EmptyState title={t(lang, "Nothing yet", "مفيش حاجة لسه")} body="Application updates, interview invitations and messages appear here." />
+        <EmptyState title={t(lang, "Nothing yet", "مفيش حاجة لسه")} body={t(lang, "Application updates, interview invitations and messages appear here.", "تحديثات الطلبات ودعوات المقابلات والرسائل بتظهر هنا.")} />
       ) : (
         <Card className="divide-y divide-slate-100">
           {notifications.map((n) => (
