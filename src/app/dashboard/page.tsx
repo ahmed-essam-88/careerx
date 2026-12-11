@@ -41,7 +41,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   ]);
 
   const profile = readProfile(profileRow);
-  const progress = completeness(user, profile, { skillCount: skills.length, cvCount: cvs.length });
+  const progress = completeness(user, profile, { skillCount: skills.length, cvCount: cvs.length }, lang);
   const appliedIds = applications.map((a) => a.jobId);
   const recommended = await prisma.job.findMany({
     where: { status: 'PUBLISHED', id: { notIn: appliedIds.length ? appliedIds : ['none'] } },
@@ -66,8 +66,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{t(lang, "Hello,", "أهلاً،")} {user.name.split(' ')[0]}</h1>
           <p className="mt-1 text-sm text-slate-600">
-            {account.plan.name} plan · {account.aiLeft} {t(lang, "assistant runs left this month", "محاولة مساعد متبقية هذا الشهر")}
-            {user.openToWork ? ' · open to work' : ''}
+            {account.plan.name} {t(lang, 'plan', 'خطة')} · {account.aiLeft} {t(lang, "assistant runs left this month", "محاولة مساعد متبقية هذا الشهر")}
+            {user.openToWork ? t(lang, ' · open to work', ' · متاح للعمل') : ''}
           </p>
         </div>
         <div className="flex gap-2">
@@ -77,7 +77,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t(lang, "Active applications", "طلبات نشطة")} value={activeApplications.length} hint={`${applications.length} total`} icon={<ClipboardList size={18} />} />
+        <StatCard label={t(lang, "Active applications", "طلبات نشطة")} value={activeApplications.length} hint={t(lang, `${applications.length} total`, `${applications.length} إجمالي`)} icon={<ClipboardList size={18} />} />
         <StatCard label={t(lang, "Upcoming interviews", "مقابلات قادمة")} value={upcoming.length} hint={upcoming[0] ? formatDateTime(upcoming[0].scheduledAt) : t(lang, 'None scheduled', 'مفيش مقابلات متحددة')} icon={<CalendarClock size={18} />} tone="amber" />
         <StatCard label={t(lang, "Saved jobs", "الوظائف المحفوظة")} value={savedCount} hint={t(lang, "Shortlist", "قائمة مختصرة")} icon={<Bookmark size={18} />} tone="violet" />
         <StatCard label={t(lang, "Assistant runs left", "محاولات المساعد المتبقية")} value={account.aiLeft} hint={`${account.plan.aiRunsPerMonth} ${t(lang, "per month", "في الشهر")}`} icon={<Sparkles size={18} />} tone="mint" />
@@ -108,7 +108,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Card>
 
         <Card className="card-pad">
-          <SectionTitle title={t(lang, "Profile strength", "قوة الملف")} subtitle={`${progress.percent}% complete`} />
+          <SectionTitle title={t(lang, "Profile strength", "قوة الملف")} subtitle={t(lang, `${progress.percent}% complete`, `${progress.percent}% مكتمل`)} />
           <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
             <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-mint-500" style={{ width: `${progress.percent}%` }} />
           </div>

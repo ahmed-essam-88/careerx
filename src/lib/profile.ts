@@ -32,18 +32,32 @@ export function readProfile(profile: Profile | null): ProfileData {
   };
 }
 
-export function completeness(user: User, data: ProfileData, extra: { skillCount: number; cvCount: number }): { percent: number; missing: string[] } {
+const CHECKS: Array<[string, string]> = [
+  ['Add your full name', 'ضيف اسمك بالكامل'],
+  ['Add a headline', 'ضيف عنوان مختصر'],
+  ['Write a short professional summary', 'اكتب ملخص مهني قصير'],
+  ['Add your location', 'ضيف مكانك'],
+  ['Add a phone number', 'ضيف رقم موبايل'],
+  ['Add education', 'ضيف تعليمك'],
+  ['Add experience or a project', 'ضيف خبرة أو مشروع'],
+  ['Add at least three skills', 'ضيف 3 مهارات على الأقل'],
+  ['Create your first CV', 'اعمل أول سيرة'],
+  ['Add a portfolio or profile link', 'ضيف رابط أعمال أو حساب مهني'],
+];
+
+export function completeness(user: User, data: ProfileData, extra: { skillCount: number; cvCount: number }, lang: 'en' | 'ar' = 'en'): { percent: number; missing: string[] } {
+  const label = (i: number) => (lang === 'ar' ? CHECKS[i][1] : CHECKS[i][0]);
   const checks: Array<[boolean, string]> = [
-    [Boolean(user.name), 'Add your full name'],
-    [Boolean(user.headline), 'Add a headline'],
-    [Boolean(user.summary && user.summary.length > 40), 'Write a short professional summary'],
-    [Boolean(user.location), 'Add your location'],
-    [Boolean(user.phone), 'Add a phone number'],
-    [data.education.length > 0, 'Add education'],
-    [data.experience.length > 0 || data.projects.length > 0, 'Add experience or a project'],
-    [extra.skillCount >= 3, 'Add at least three skills'],
-    [extra.cvCount > 0, 'Create your first CV'],
-    [Boolean(user.linkedinUrl || user.githubUrl || user.portfolioUrl || user.websiteUrl), 'Add a portfolio or profile link'],
+    [Boolean(user.name), label(0)],
+    [Boolean(user.headline), label(1)],
+    [Boolean(user.summary && user.summary.length > 40), label(2)],
+    [Boolean(user.location), label(3)],
+    [Boolean(user.phone), label(4)],
+    [data.education.length > 0, label(5)],
+    [data.experience.length > 0 || data.projects.length > 0, label(6)],
+    [extra.skillCount >= 3, label(7)],
+    [extra.cvCount > 0, label(8)],
+    [Boolean(user.linkedinUrl || user.githubUrl || user.portfolioUrl || user.websiteUrl), label(9)],
   ];
   const done = checks.filter(([ok]) => ok).length;
   return { percent: Math.round((done / checks.length) * 100), missing: checks.filter(([ok]) => !ok).map(([, label]) => label) };
