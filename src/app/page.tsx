@@ -11,12 +11,12 @@ import { t } from "@/lib/i18n";
 import { LangToggle } from '@/components/LangToggle';
 
 const FEATURES = [
-  { icon: Bot, title: 'Career assistant', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.' },
-  { icon: FileText, title: 'CV builder', body: 'Three templates, live preview, profile sync, multiple versions and one-click PDF export.' },
-  { icon: Briefcase, title: 'Job marketplace', body: 'Search and filter real listings, save roles, apply with a saved CV and track every stage.' },
-  { icon: GraduationCap, title: 'Skills and learning', body: 'Assessments with certificates, free learning paths, progress tracking and a portfolio builder.' },
-  { icon: Building2, title: 'Employer workspace', body: 'Verified company profiles, job publishing, applicant pipeline, interviews and recruitment analytics.' },
-  { icon: ShieldCheck, title: 'Admin console', body: 'Users, companies, moderation, plans, payments, analytics, audit logs and provider settings.' },
+  { icon: Bot, title: 'Career assistant', titleAr: 'المساعد المهني', body: 'CV feedback, job-description analysis, skills gaps, interview prep, bios and cover letters - grounded in your real profile.', bodyAr: 'ملاحظات على سيرتك وتحليل إعلانات الوظائف وفجوات المهارات والتحضير للمقابلات والنبذة وخطابات التقديم، مبنية على بياناتك الحقيقية.' },
+  { icon: FileText, title: 'CV builder', titleAr: 'محرر السيرة', body: 'Three templates, live preview, profile sync, multiple versions and one-click PDF export.', bodyAr: 'ثلاثة قوالب ومعاينة فورية ومزامنة مع بياناتك ونسخ متعددة وتصدير PDF بضغطة.' },
+  { icon: Briefcase, title: 'Job marketplace', titleAr: 'سوق الوظائف', body: 'Search and filter real listings, save roles, apply with a saved CV and track every stage.', bodyAr: 'ابحث وفلتر الوظائف الحقيقية، احفظ اللي يعجبك، قدّم بسيرة محفوظة وتابع كل مرحلة.' },
+  { icon: GraduationCap, title: 'Skills and learning', titleAr: 'المهارات والتعلم', body: 'Assessments with certificates, free learning paths, progress tracking and a portfolio builder.', bodyAr: 'اختبارات بشهادات ومسارات تعلم مجانية ومتابعة تقدم وبناء ملف أعمال.' },
+  { icon: Building2, title: 'Employer workspace', titleAr: 'مساحة أصحاب العمل', body: 'Verified company profiles, job publishing, applicant pipeline, interviews and recruitment analytics.', bodyAr: 'ملفات شركات موثقة ونشر وظائف ومسار متقدمين ومقابلات وتحليلات توظيف.' },
+  { icon: ShieldCheck, title: 'Admin console', titleAr: 'لوحة الإدارة', body: 'Users, companies, moderation, plans, payments, analytics, audit logs and provider settings.', bodyAr: 'المستخدمين والشركات والمراجعة والخطط والمدفوعات والتحليلات وسجل العمليات وإعدادات المزوّد.' },
 ];
 
 export default async function LandingPage() {
@@ -68,7 +68,7 @@ export default async function LandingPage() {
               <Link href="/login" className="btn-secondary bg-white/5 text-white border-white/20 hover:bg-white/10">{t(lang, "Sign in", "تسجيل الدخول")}</Link>
             </div>
             <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 text-sm">
-              {[['8', 'Career tools'], ['3', 'CV templates'], ['0', 'Cost to run']].map(([value, label]) => (
+              {[[t(lang, '8', '8'), t(lang, 'Career tools', 'أدوات مهنية')], [t(lang, '3', '3'), t(lang, 'CV templates', 'قالب سيرة')], [t(lang, '0', '0'), t(lang, 'Cost to run', 'تكلفة التشغيل')]].map(([value, label]) => (
                 <div key={label}>
                   <dt className="text-2xl font-semibold text-white">{value}</dt>
                   <dd className="text-xs text-slate-400">{label}</dd>
@@ -114,8 +114,8 @@ export default async function LandingPage() {
           {FEATURES.map((f) => (
             <div key={f.title} className="card card-pad transition hover:-translate-y-0.5 hover:shadow-lg">
               <span className="inline-grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-700"><f.icon size={19} /></span>
-              <h3 className="mt-4 text-sm font-semibold text-slate-900">{f.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.body}</p>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">{t(lang, f.title, f.titleAr)}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{t(lang, f.body, f.bodyAr)}</p>
             </div>
           ))}
         </div>
